@@ -1,0 +1,22 @@
+{% extends 'users/admin_base.html' %}
+{% block title %}Platform Settings - YATTA DIGIFARM Admin{% endblock %}
+{% block admin_content %}
+<div class="mb-4">
+    <h1 class="h3 mb-1">Platform Settings</h1>
+    <p class="text-muted">Manage commission rates and approval requirements.</p>
+</div>
+<div class="card rounded-4 shadow-sm">
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            <div class="row g-3">
+                <div class="col-md-6">{{ form.product_commission_rate.label_tag }}{{ form.product_commission_rate }}</div>
+                <div class="col-md-6">{{ form.consultation_commission_rate.label_tag }}{{ form.consultation_commission_rate }}</div>
+                <div class="col-md-6">{{ form.require_farmer_id_verification.label_tag }}{{ form.require_farmer_id_verification }}</div>
+                <div class="col-md-6">{{ form.require_specialist_qualification.label_tag }}{{ form.require_specialist_qualification }}</div>
+            </div>
+            <button class="btn btn-primary mt-4" type="submit">Save settings</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

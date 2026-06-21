@@ -1,0 +1,30 @@
+<blockquote class="lp-review-card mb-0">
+    {% if review.product %}
+    <p class="lp-review-target mb-0"><i class="bi bi-basket3"></i> Product review · {{ review.product.name|truncatechars:28 }}</p>
+    {% elif review.specialist %}
+    <p class="lp-review-target mb-0"><i class="bi bi-person-check"></i> Specialist review · {{ review.specialist.user.get_full_name|default:review.specialist.user.username|truncatechars:24 }}</p>
+    {% endif %}
+    <div class="lp-testimonial-stars" aria-label="{{ review.rating }} out of 5 stars">
+        {% for i in "12345" %}
+            {% if forloop.counter <= review.rating %}
+            <i class="bi bi-star-fill"></i>
+            {% else %}
+            <i class="bi bi-star"></i>
+            {% endif %}
+        {% endfor %}
+    </div>
+    <p class="lp-testimonial-quote">"{{ review.comment }}"</p>
+    <footer class="lp-testimonial-author">
+        <div class="lp-avatar">
+            {% if review.reviewer.profile_photo %}
+            <img src="{{ review.reviewer.profile_photo.url }}" alt="">
+            {% else %}
+            {% if review.reviewer.first_name %}{{ review.reviewer.first_name|slice:":1"|upper }}{% if review.reviewer.last_name %}{{ review.reviewer.last_name|slice:":1"|upper }}{% endif %}{% else %}{{ review.reviewer.username|slice:":2"|upper }}{% endif %}
+            {% endif %}
+        </div>
+        <div>
+            <strong>{{ review.reviewer.get_full_name|default:review.reviewer.username }}</strong>
+            <span>{{ review.reviewer.get_role_display }}{% if review.reviewer.location %} · {{ review.reviewer.location }}{% endif %}</span>
+        </div>
+    </footer>
+</blockquote>

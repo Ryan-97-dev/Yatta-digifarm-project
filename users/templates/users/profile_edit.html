@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load django_bootstrap5 %}
+
+{% block title %}Edit Profile - YATTA DIGIFARM{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="brand-font mb-3">Edit Profile</h2>
+                {% if user.profile_photo and user.role != 'buyer' %}
+                <div class="text-center mb-3">
+                    <img src="{{ user.profile_photo.url }}" alt="Current Profile Photo" class="rounded-circle" style="width: 100px; height: 100px; object-fit: cover;">
+                </div>
+                {% endif %}
+                <form method="post" enctype="multipart/form-data" novalidate>
+                    {% csrf_token %}
+                    {% bootstrap_form form %}
+                    {% if farmer_form %}
+                        <hr>
+                        <h5 class="brand-font">Farm details</h5>
+                        {% bootstrap_form farmer_form %}
+                    {% endif %}
+                    <button type="submit" class="btn btn-brand">Save Changes</button>
+                    <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary ms-2">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'buyers/base_buyer.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h4 class="fw-bold mb-4">{{ title }}</h4>
+<div class="panel-card p-4" style="max-width:560px;">
+    <p class="mb-1"><strong>Farmer:</strong> {{ farmer.full_name }}</p>
+    <p class="mb-4"><strong>Product:</strong> {{ product.name }}</p>
+    <form method="post">{% csrf_token %}
+        <label class="form-label">Star rating</label>
+        <div class="mb-3 d-flex gap-1 flex-row-reverse justify-content-end star-rating-input">
+            {% for i in "54321" %}
+            <input type="radio" name="rating" id="star{{ i }}" value="{{ i }}" {% if review and review.rating|stringformat:"s" == i %}checked{% elif not review and i == "5" %}checked{% endif %} required>
+            <label for="star{{ i }}" class="fs-3" style="cursor:pointer;color:#F59E0B;">★</label>
+            {% endfor %}
+        </div>
+        <div class="mb-3"><label class="form-label">Review comment</label>{{ form.comment }}</div>
+        <button type="submit" class="btn btn-brand">Submit Review</button>
+        <a href="{% if order %}{% url 'buyer_order_detail' order.pk %}{% else %}{% url 'buyer_reviews' %}{% endif %}" class="btn btn-outline-secondary ms-2">Cancel</a>
+    </form>
+</div>
+{% endblock %}

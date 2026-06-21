@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Farmer Orders - YATTA DIGIFARM{% endblock %}
+
+{% block content %}
+<div class="row mb-4 align-items-center">
+    <div class="col-md-8">
+        <h2 class="brand-font">Orders</h2>
+        <p class="text-muted">Review order status, buyer details, and shipping instructions for your farm sales.</p>
+    </div>
+</div>
+
+{% include 'users/farmer_nav.html' %}
+
+<div class="glass-card p-4 mb-4">
+    <form class="row g-3">
+        <div class="col-md-4">
+            <input name="q" value="{{ search_query }}" class="form-control" placeholder="Search by buyer, order ID, or address">
+        </div>
+        <div class="col-md-4">
+            <select name="status" class="form-select">
+                <option value="">Any status</option>
+                <option value="placed" {% if selected_status == 'placed' %}selected{% endif %}>Placed</option>
+                <option value="payment_verified" {% if selected_status == 'payment_verified' %}selected{% endif %}>Payment verified</option>
+                <option value="confirmed" {% if selected_status == 'confirmed' %}selected{% endif %}>Confirmed</option>
+                <option value="preparing" {% if selected_status == 'preparing' %}selected{% endif %}>Preparing</option>
+                <option value="dispatched" {% if selected_status == 'dispatched' %}selected{% endif %}>Dispatched</option>
+                <option value="delivered" {% if selected_status == 'delivered' %}selected{% endif %}>Delivered</option>
+                <option value="delivered" {% if selected_status == 'delivered' %}selected{% endif %}>Delivered</option>
+                <option value="cancelled" {% if selected_status == 'cancelled' %}selected{% endif %}>Cancelled</option>
+            </select>
+        </div>
+        <div class="col-md-4 text-md-end">
+            <button type="submit" class="btn btn-outline-success">Apply filter</button>
+        </div>
+    </form>
+</div>
+
+{% if orders %}
+    <div class="list-group">
+        {% for order in orders %}
+            <a href="{% url 'farmer_order_detail' order.pk %}" class="list-group-item list-group-item-action glass-card mb-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="mb-1">{{ order.order_number }}</h5>
+                        <p class="mb-1 text-muted">{{ order.buyer.full_name }} · {{ order.created_at|date:"M d, Y" }}</p>
+                        <small class="text-muted">{{ order.delivery_location|default:'—' }}</small>
+                    </div>
+                    <div class="text-end">
+                        {% include 'buyers/includes/order_status_badge.html' with status=order.status %}
+                        <div class="fw-bold mt-2">KES {{ order.total_amount|floatformat:2 }}</div>
+                    </div>
+                </div>
+            </a>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-light" role="alert">
+        No orders yet. Your first sale will appear here once a buyer places an order.
+    </div>
+{% endif %}
+{% endblock %}

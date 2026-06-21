@@ -1,0 +1,1470 @@
+{% extends 'base.html' %}
+
+{% block title %}Welcome to YATTA DIGIFARM{% endblock %}
+{% block body_class %}landing-page{% endblock %}
+{% block main_class %}p-0{% endblock %}
+
+{% block extra_head %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Landing typography — Fraunces (display) + Plus Jakarta Sans (body) */
+.landing-page {
+    --lp-font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --lp-font-display: 'Fraunces', 'Georgia', serif;
+    font-family: var(--lp-font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+.landing-page .navbar,
+.landing-page main,
+.landing-page footer,
+.landing-page .btn,
+.landing-page .nav-link,
+.landing-page .dropdown-menu {
+    font-family: var(--lp-font-body);
+}
+.landing-page h1,
+.landing-page h2,
+.landing-page h3,
+.landing-page h4,
+.landing-page h5,
+.landing-page h6,
+.landing-page .brand-font,
+.landing-page .navbar-brand,
+.landing-page .lp-counter,
+.landing-page .lp-product-price,
+.landing-page .lp-step-num,
+.landing-page .lp-hero h1 {
+    font-family: var(--lp-font-display);
+    font-optical-sizing: auto;
+}
+.landing-page .brand-font,
+.landing-page .lp-section-title,
+.landing-page .lp-hero h1 {
+    letter-spacing: -0.02em;
+}
+.landing-page .lp-hero-lead,
+.landing-page .lp-section-desc,
+.landing-page p {
+    font-weight: 400;
+    line-height: 1.7;
+}
+.landing-page .lp-section-label,
+.landing-page .lp-nav-shop,
+.landing-page .btn-lp-cta {
+    font-family: var(--lp-font-body);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.landing-page main { padding: 0 !important; }
+.landing-page main > .alert { margin: 1rem 1.5rem 0; border-radius: 14px; }
+/* Landing navbar — clean & uncluttered */
+.landing-page .lp-navbar {
+    background: rgba(255, 255, 255, 0.94);
+    border-bottom: 1px solid rgba(46, 125, 50, 0.08);
+    padding: 0.55rem 0;
+    box-shadow: 0 2px 16px rgba(15, 23, 42, 0.04);
+}
+.landing-page .lp-navbar .navbar-brand {
+    font-size: 1.15rem;
+    gap: 0.45rem;
+}
+.landing-page .lp-navbar .navbar-brand .logo-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.28);
+}
+.landing-page .lp-navbar .brand-full { display: none; }
+@media (min-width: 768px) {
+    .landing-page .lp-navbar .brand-short { display: none; }
+    .landing-page .lp-navbar .brand-full { display: inline; }
+}
+.landing-page .lp-navbar .nav-link {
+    font-size: 0.9rem;
+    padding: 0.45rem 0.75rem !important;
+    border-radius: 8px;
+}
+.landing-page .lp-navbar .nav-link:hover {
+    background: rgba(46, 125, 50, 0.06);
+}
+.landing-page .lp-navbar .lp-nav-shop {
+    font-weight: 600;
+    color: var(--brand-green) !important;
+}
+.landing-page .lp-navbar .lp-nav-divider {
+    width: 1px;
+    height: 20px;
+    background: #E5E7EB;
+    margin: 0 0.25rem;
+    display: none;
+}
+@media (min-width: 992px) {
+    .landing-page .lp-navbar .lp-nav-divider { display: block; }
+}
+.landing-page .lp-navbar .btn-lp-cta {
+    background: var(--brand-green);
+    color: #fff !important;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 0.45rem 1rem !important;
+}
+.landing-page .lp-navbar .btn-lp-cta:hover {
+    background: var(--brand-green-light);
+    color: #fff !important;
+}
+
+/* Hero */
+.lp-hero {
+    position: relative;
+    min-height: min(92vh, 880px);
+    padding: 5rem 0 6rem;
+    background:
+        radial-gradient(ellipse 80% 60% at 10% 20%, rgba(76, 175, 80, 0.35), transparent 50%),
+        radial-gradient(ellipse 60% 50% at 90% 80%, rgba(121, 85, 72, 0.2), transparent 45%),
+        linear-gradient(155deg, #1B5E20 0%, #2E7D32 38%, #388E3C 62%, #4CAF50 100%);
+    overflow: hidden;
+    color: #fff;
+}
+.lp-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.6;
+}
+.lp-hero-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.5;
+    animation: lp-float 8s ease-in-out infinite;
+}
+.lp-hero-blob-1 { width: 320px; height: 320px; top: -80px; right: 10%; background: rgba(255,255,255,0.15); }
+.lp-hero-blob-2 { width: 240px; height: 240px; bottom: 10%; left: -60px; background: rgba(161, 136, 127, 0.35); animation-delay: -3s; }
+.lp-hero-blob-3 { width: 180px; height: 180px; top: 40%; right: -40px; background: rgba(129, 199, 132, 0.4); animation-delay: -5s; }
+@keyframes lp-float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-20px) scale(1.05); }
+}
+.lp-hero-content { position: relative; z-index: 2; }
+.lp-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem 0.5rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.25);
+    backdrop-filter: blur(12px);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+.lp-badge-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #81C784;
+    box-shadow: 0 0 12px #81C784;
+    animation: lp-pulse 2s ease infinite;
+}
+@keyframes lp-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+.lp-hero h1 {
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin: 1.25rem 0 1.5rem;
+}
+.lp-hero h1 .highlight {
+    background: linear-gradient(90deg, #fff 0%, #C8E6C9 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.lp-hero-lead {
+    font-size: 1.15rem;
+    opacity: 0.92;
+    max-width: 32rem;
+    line-height: 1.7;
+}
+.lp-cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+}
+.lp-btn-primary {
+    background: #fff;
+    color: var(--brand-green);
+    font-weight: 600;
+    padding: 0.85rem 1.5rem;
+    border-radius: 14px;
+    border: none;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.15);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.lp-btn-primary:hover {
+    color: #1B5E20;
+    transform: translateY(-3px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.2);
+}
+.lp-btn-ghost {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.35);
+    font-weight: 500;
+    padding: 0.85rem 1.35rem;
+    border-radius: 14px;
+    backdrop-filter: blur(8px);
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+.lp-btn-ghost:hover {
+    background: rgba(255,255,255,0.22);
+    color: #fff;
+    transform: translateY(-2px);
+}
+.lp-hero-visual {
+    position: relative;
+    z-index: 2;
+}
+.lp-hero-card {
+    background: rgba(255,255,255,0.97);
+    border-radius: 28px;
+    padding: 1.75rem;
+    color: var(--text-main);
+    box-shadow: 0 32px 64px rgba(0,0,0,0.18);
+    border: 1px solid rgba(255,255,255,0.8);
+}
+.lp-hero-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+}
+.lp-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    text-align: center;
+}
+.lp-stat-item {
+    padding: 1rem 0.5rem;
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(46,125,50,0.06) 0%, rgba(46,125,50,0.02) 100%);
+}
+.lp-stat-item strong {
+    display: block;
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--brand-green);
+    font-family: 'Outfit', sans-serif;
+}
+.lp-category-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+}
+.lp-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: rgba(46, 125, 50, 0.1);
+    color: #1B5E20;
+}
+.lp-hero-wave {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: var(--bg-color);
+    clip-path: ellipse(75% 100% at 50% 100%);
+}
+
+/* Section shared */
+.lp-section {
+    padding: 5rem 0;
+}
+.lp-section-label {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--brand-green);
+    margin-bottom: 0.75rem;
+}
+.lp-section-title {
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+    color: var(--text-main);
+}
+.lp-section-desc {
+    color: #6B7280;
+    font-size: 1.05rem;
+    max-width: 36rem;
+    line-height: 1.7;
+}
+
+/* About */
+.lp-about {
+    background: var(--bg-color);
+}
+.lp-about-card {
+    border-radius: 24px;
+    padding: 2rem;
+    background: #fff;
+    border: 1px solid rgba(46, 125, 50, 0.1);
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.06);
+    height: 100%;
+}
+.lp-about-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    font-size: 1.35rem;
+    margin-bottom: 1rem;
+}
+.lp-about-icon.green { background: rgba(46, 125, 50, 0.12); color: var(--brand-green); }
+.lp-about-icon.earth { background: rgba(121, 85, 72, 0.12); color: var(--brand-earth); }
+
+/* Service cards */
+.lp-services {
+    background: linear-gradient(180deg, #fff 0%, var(--bg-color) 100%);
+}
+.lp-service-card {
+    position: relative;
+    border-radius: 24px;
+    padding: 2rem 1.75rem;
+    height: 100%;
+    background: #fff;
+    border: 1px solid rgba(46, 125, 50, 0.1);
+    overflow: hidden;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+}
+.lp-service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--brand-green), var(--brand-green-light));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+}
+.lp-service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 28px 56px rgba(46, 125, 50, 0.12);
+}
+.lp-service-card:hover::before { transform: scaleX(1); }
+.lp-service-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 20px;
+    display: grid;
+    place-items: center;
+    font-size: 1.75rem;
+    margin-bottom: 1.25rem;
+}
+.lp-service-icon.s1 { background: linear-gradient(135deg, #E8F5E9, #C8E6C9); color: #2E7D32; }
+.lp-service-icon.s2 { background: linear-gradient(135deg, #EFEBE9, #D7CCC8); color: #795548; }
+.lp-service-icon.s3 { background: linear-gradient(135deg, #E3F2FD, #BBDEFB); color: #1565C0; }
+.lp-service-icon.s4 { background: linear-gradient(135deg, #FFF8E1, #FFECB3); color: #F57F17; }
+.lp-service-card h4 {
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+.lp-service-card p {
+    color: #6B7280;
+    font-size: 0.95rem;
+    margin-bottom: 1.25rem;
+    line-height: 1.65;
+}
+.lp-service-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 600;
+    color: var(--brand-green);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: gap 0.2s ease;
+}
+.lp-service-link:hover { color: var(--brand-green-light); gap: 0.55rem; }
+
+/* Featured products */
+.lp-products {
+    background: var(--bg-color);
+}
+.lp-product-card {
+    border-radius: 24px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.04);
+    height: 100%;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.lp-product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px rgba(15, 23, 42, 0.1);
+}
+.lp-product-img-wrap {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #E8F5E9 0%, #F1F8E9 100%);
+}
+.lp-product-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+.lp-product-card:hover .lp-product-img-wrap img { transform: scale(1.06); }
+.lp-product-img-placeholder {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: rgba(46, 125, 50, 0.35);
+}
+.lp-product-badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: #fff;
+    color: var(--brand-green);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.lp-product-body { padding: 1.35rem 1.5rem 1.5rem; }
+.lp-product-body h5 { font-weight: 700; margin-bottom: 0.35rem; }
+.lp-product-farmer { font-size: 0.85rem; color: #9CA3AF; margin-bottom: 1rem; }
+.lp-product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.lp-product-price {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--brand-green);
+    font-family: 'Outfit', sans-serif;
+}
+.lp-product-unit { font-size: 0.8rem; color: #9CA3AF; }
+
+/* Animated counters */
+.lp-counter {
+    display: block;
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--brand-green);
+    font-family: 'Outfit', sans-serif;
+    line-height: 1.2;
+}
+.lp-counter-suffix { font-size: 1.25rem; }
+
+/* Product carousel */
+.lp-products-carousel {
+    position: relative;
+    overflow: hidden;
+    padding: 0.5rem 0 2rem;
+}
+.lp-products-carousel::before,
+.lp-products-carousel::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 2rem;
+    width: 80px;
+    z-index: 2;
+    pointer-events: none;
+}
+.lp-products-carousel::before {
+    left: 0;
+    background: linear-gradient(90deg, var(--bg-color), transparent);
+}
+.lp-products-carousel::after {
+    right: 0;
+    background: linear-gradient(270deg, var(--bg-color), transparent);
+}
+.lp-products-viewport { overflow: hidden; }
+.lp-products-track {
+    display: flex;
+    gap: 1.25rem;
+    transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+}
+.lp-products-track .lp-product-slide {
+    flex: 0 0 calc(33.333% - 0.85rem);
+    min-width: calc(33.333% - 0.85rem);
+}
+@media (max-width: 991px) {
+    .lp-products-track .lp-product-slide {
+        flex: 0 0 calc(50% - 0.65rem);
+        min-width: calc(50% - 0.65rem);
+    }
+}
+@media (max-width: 575px) {
+    .lp-products-track .lp-product-slide {
+        flex: 0 0 100%;
+        min-width: 100%;
+    }
+}
+.lp-carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+.lp-carousel-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    background: rgba(46, 125, 50, 0.25);
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+.lp-carousel-dot.active {
+    background: var(--brand-green);
+    transform: scale(1.2);
+}
+.lp-carousel-dot:hover { background: var(--brand-green-light); }
+
+/* Reviews stack slider */
+.lp-reviews-stage {
+    position: relative;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 3rem;
+}
+.lp-reviews-viewport {
+    position: relative;
+    min-height: 320px;
+    perspective: 1200px;
+}
+.lp-reviews-panels {
+    position: relative;
+    width: 100%;
+    min-height: 300px;
+}
+.lp-review-panel {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(100px) rotateY(-12deg) scale(0.88);
+    transform-origin: center right;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+    z-index: 0;
+}
+.lp-review-panel.is-active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0) rotateY(0) scale(1);
+    z-index: 3;
+}
+.lp-review-panel.is-leaving {
+    opacity: 0;
+    transform: translateX(-120px) rotateY(10deg) scale(0.9);
+    z-index: 1;
+}
+.lp-review-panel.is-next {
+    opacity: 0.35;
+    transform: translateX(40px) rotateY(-6deg) scale(0.94);
+    z-index: 2;
+}
+.lp-review-card {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 28px;
+    padding: 2rem 2rem 1.75rem;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.15);
+}
+.lp-review-card::before {
+    content: '\201C';
+    position: absolute;
+    top: 0.5rem;
+    right: 1.5rem;
+    font-size: 4rem;
+    line-height: 1;
+    font-family: Georgia, serif;
+    color: rgba(255, 255, 255, 0.12);
+    pointer-events: none;
+}
+.lp-review-card { position: relative; }
+.lp-reviews-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.25s ease;
+    z-index: 10;
+}
+.lp-reviews-nav-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-50%) scale(1.08);
+}
+.lp-reviews-prev { left: 0; }
+.lp-reviews-next { right: 0; }
+.lp-reviews-progress {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+}
+.lp-reviews-progress button {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    border: none;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    transition: width 0.35s ease, background 0.25s ease;
+}
+.lp-reviews-progress button.active {
+    width: 28px;
+    background: #fff;
+}
+.lp-reviews-counter {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    opacity: 0.7;
+    letter-spacing: 0.05em;
+}
+.lp-reviews-empty {
+    text-align: center;
+    padding: 3rem 2rem;
+    border-radius: 24px;
+    background: rgba(255,255,255,0.08);
+    border: 1px dashed rgba(255,255,255,0.25);
+}
+.lp-review-target {
+    font-size: 0.75rem;
+    opacity: 0.75;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+.lp-review-target i { color: #A5D6A7; }
+
+/* How it works */
+.lp-steps {
+    background: #fff;
+}
+.lp-steps-track {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+@media (max-width: 991px) {
+    .lp-steps-track { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 575px) {
+    .lp-steps-track { grid-template-columns: 1fr; }
+}
+.lp-step-card {
+    text-align: center;
+    padding: 2rem 1.25rem;
+    border-radius: 24px;
+    background: var(--bg-color);
+    border: 1px solid transparent;
+    transition: border-color 0.3s ease, background 0.3s ease;
+    position: relative;
+}
+.lp-step-card:hover {
+    background: #fff;
+    border-color: rgba(46, 125, 50, 0.15);
+    box-shadow: 0 16px 40px rgba(46, 125, 50, 0.08);
+}
+.lp-step-num {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 1.25rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 1.25rem;
+    font-family: 'Outfit', sans-serif;
+    background: linear-gradient(135deg, var(--brand-green), var(--brand-green-light));
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(46, 125, 50, 0.35);
+}
+.lp-step-card h5 { font-weight: 700; margin-bottom: 0.5rem; }
+.lp-step-card p { font-size: 0.9rem; color: #6B7280; margin: 0; line-height: 1.6; }
+
+/* Testimonials */
+.lp-testimonials {
+    background: linear-gradient(165deg, #1B5E20 0%, #2E7D32 50%, #388E3C 100%);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+.lp-testimonials::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.08), transparent 40%);
+}
+.lp-testimonial-stars { color: #FFD54F; margin-bottom: 1rem; letter-spacing: 2px; font-size: 0.9rem; }
+.lp-testimonial-quote {
+    font-size: 1rem;
+    line-height: 1.75;
+    opacity: 0.95;
+    margin-bottom: 1.25rem;
+    font-style: italic;
+}
+.lp-testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+.lp-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    background: rgba(255,255,255,0.2);
+    border: 2px solid rgba(255,255,255,0.35);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+.lp-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.lp-testimonial-author strong { display: block; font-size: 0.95rem; }
+.lp-testimonial-author span { font-size: 0.8rem; opacity: 0.8; }
+
+/* CTA */
+.lp-cta-banner {
+    margin: 0 1.5rem 5rem;
+    border-radius: 32px;
+    padding: 3.5rem 2rem;
+    background: linear-gradient(120deg, #fff 0%, #E8F5E9 50%, #C8E6C9 100%);
+    border: 1px solid rgba(46, 125, 50, 0.15);
+    box-shadow: 0 24px 60px rgba(46, 125, 50, 0.12);
+    text-align: center;
+}
+.lp-cta-banner h3 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 800;
+    color: #1B5E20;
+    margin-bottom: 0.75rem;
+}
+
+/* Footer */
+.lp-footer {
+    background: #111827;
+    color: #9CA3AF;
+    padding: 4rem 0 2rem;
+}
+.lp-footer h5 {
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 1.25rem;
+}
+.lp-footer-brand {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 1.35rem;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+.lp-footer-brand .logo-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--brand-green-light), var(--brand-green));
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 1rem;
+}
+.lp-footer a {
+    color: #9CA3AF;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s ease;
+}
+.lp-footer a:hover { color: var(--brand-green-light); }
+.lp-footer-links { list-style: none; padding: 0; margin: 0; }
+.lp-footer-links li { margin-bottom: 0.6rem; }
+.lp-social {
+    display: flex;
+    gap: 0.75rem;
+}
+.lp-social a {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.06);
+    display: grid;
+    place-items: center;
+    font-size: 1.1rem;
+    color: #fff;
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+.lp-social a:hover {
+    background: var(--brand-green);
+    color: #fff;
+    transform: translateY(-3px);
+}
+.lp-footer-bottom {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    text-align: center;
+    font-size: 0.85rem;
+}
+</style>
+{% endblock %}
+
+{% block site_footer %}{% endblock %}
+
+{% block navbar_class %}lp-navbar{% endblock %}
+{% block navbar_brand_text %}<span class="brand-short">DIGIFARM</span><span class="brand-full">YATTA DIGIFARM</span>{% endblock %}
+
+{% block navbar_nav %}
+<ul class="navbar-nav mx-lg-auto align-items-lg-center">
+    <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Explore</a>
+        <ul class="dropdown-menu shadow-sm border-0 mt-2">
+            <li><a class="dropdown-item lp-nav-anchor" href="#services"><i class="bi bi-grid me-2 text-success"></i>Services</a></li>
+            <li><a class="dropdown-item lp-nav-anchor" href="#products"><i class="bi bi-basket3 me-2 text-success"></i>Products</a></li>
+            <li><a class="dropdown-item lp-nav-anchor" href="#how-it-works"><i class="bi bi-signpost-2 me-2 text-success"></i>How it works</a></li>
+            <li><a class="dropdown-item lp-nav-anchor" href="#testimonials"><i class="bi bi-chat-quote me-2 text-success"></i>Reviews</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item lp-nav-anchor" href="#contact"><i class="bi bi-envelope me-2 text-success"></i>Contact</a></li>
+        </ul>
+    </li>
+    <li class="nav-item d-none d-lg-block"><span class="lp-nav-divider"></span></li>
+    <li class="nav-item">
+        <a class="nav-link lp-nav-shop" href="{% url 'product_list' %}">Shop</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{% url 'specialist_list' %}">Experts</a>
+    </li>
+    {% if user.is_authenticated %}
+    <li class="nav-item">
+        <a class="nav-link" href="{% url 'dashboard' %}">Dashboard</a>
+    </li>
+    {% endif %}
+</ul>
+<ul class="navbar-nav align-items-lg-center gap-lg-2 ms-lg-auto">
+    {% if user.is_authenticated %}
+        {% if user.role == 'buyer' %}
+        <li class="nav-item position-relative">
+            <a class="nav-link px-2" href="{% url 'view_cart' %}" title="Cart"><i class="bi bi-cart3 fs-5"></i>
+                {% if request.session.cart %}<span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size:0.6rem;">{{ request.session.cart|length }}</span>{% endif %}
+            </a>
+        </li>
+        {% endif %}
+        <li class="nav-item position-relative">
+            <a class="nav-link px-2 {% if unread_notifications_count %}bell-active{% endif %}" href="{% url 'notification_list' %}" title="Notifications"><i class="bi bi-bell fs-5"></i>
+                {% if unread_notifications_count %}<span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size:0.6rem;">{{ unread_notifications_count }}</span>{% endif %}
+            </a>
+        </li>
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle py-2" href="#" data-bs-toggle="dropdown"><i class="bi bi-person-circle"></i></a>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
+                <li><span class="dropdown-item-text small text-muted">{{ user.username }} · {{ user.display_role }}</span></li>
+                <li><a class="dropdown-item" href="{% url 'profile_edit' %}">Profile</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit" class="dropdown-item text-danger">Logout</button></form></li>
+            </ul>
+        </li>
+    {% else %}
+        <li class="nav-item d-none d-sm-block">
+            <a class="nav-link" href="{% url 'login' %}">Sign in</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link btn-lp-cta" href="{% url 'register' %}">Get Started</a>
+        </li>
+    {% endif %}
+</ul>
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="lp-hero" id="home">
+    <div class="lp-hero-blob lp-hero-blob-1"></div>
+    <div class="lp-hero-blob lp-hero-blob-2"></div>
+    <div class="lp-hero-blob lp-hero-blob-3"></div>
+    <div class="container lp-hero-content">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <span class="lp-badge">
+                    <span class="lp-badge-dot"></span>
+                    Kenya's direct farm marketplace
+                </span>
+                <h1 class="brand-font">
+                    Buy and Sell <span class="highlight">Fresh Farm Products</span> Directly
+                </h1>
+                <p class="lp-hero-lead">
+                    YATTA DIGIFARM is your direct link to the farm. List harvests, shop fresh groceries, meat and dairy, and book trusted agricultural specialists, all with fair prices and verified sellers across Kenya.
+                </p>
+                <div class="lp-cta-group">
+                    <a href="{% url 'register' %}" class="btn lp-btn-primary btn-lg">
+                        <i class="bi bi-person-plus me-2"></i>Register as Farmer
+                    </a>
+                    <a href="{% url 'product_list' %}" class="btn lp-btn-ghost btn-lg">
+                        <i class="bi bi-bag-heart me-2"></i>Shop Now
+                    </a>
+                    <a href="{% url 'specialist_list' %}" class="btn lp-btn-ghost btn-lg">
+                        <i class="bi bi-chat-dots me-2"></i>Find a Specialist
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-5 lp-hero-visual">
+                <div class="lp-hero-card">
+                    <div class="lp-hero-card-header">
+                        <div>
+                            <h6 class="text-uppercase text-success mb-1 fw-bold" style="font-size: 0.7rem; letter-spacing: 0.1em;">Live marketplace</h6>
+                            <p class="mb-0 small text-muted">Live counts from our growing community</p>
+                        </div>
+                        <span class="badge rounded-pill" style="background: linear-gradient(135deg, #2E7D32, #4CAF50); padding: 0.5rem 1rem;">Trusted</span>
+                    </div>
+                    <div class="lp-stat-grid" id="lp-live-stats">
+                        <div class="lp-stat-item">
+                            <span class="lp-counter" data-target="{{ products_count }}">0</span>
+                            <span class="small text-muted">Products listed</span>
+                        </div>
+                        <div class="lp-stat-item">
+                            <span class="lp-counter" data-target="{{ farmers_count }}">0</span>
+                            <span class="small text-muted">Active farmers</span>
+                        </div>
+                        <div class="lp-stat-item">
+                            <span class="lp-counter" data-target="{{ specialists_count }}">0</span>
+                            <span class="small text-muted">Specialists</span>
+                        </div>
+                    </div>
+                    <div class="lp-category-chips">
+                        <span class="lp-chip"><i class="bi bi-basket3"></i> Grocery</span>
+                        <span class="lp-chip"><i class="bi bi-cup-straw"></i> Dairy</span>
+                        <span class="lp-chip"><i class="bi bi-egg-fried"></i> Meat</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="lp-hero-wave"></div>
+</section>
+
+<!-- About -->
+<section class="lp-section lp-about" id="about">
+    <div class="container">
+        <div class="row justify-content-center text-center mb-5">
+            <div class="col-lg-8">
+                <span class="lp-section-label">What we do</span>
+                <h2 class="lp-section-title brand-font">A trusted food ecosystem for every farm business</h2>
+                <p class="lp-section-desc mx-auto">
+                    YATTA DIGIFARM brings together everyone in the food chain. Farmers reach buyers directly, shoppers access fresh groceries, meat and dairy, and growers get expert advice from verified specialists, without complicated middlemen or hidden costs.
+                </p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="lp-about-card">
+                    <div class="lp-about-icon green"><i class="bi bi-arrow-left-right"></i></div>
+                    <h5>Direct trade</h5>
+                    <p class="text-muted small mb-0">Sell straight to buyers at prices you set. Every listing shows who grew the food, so customers know exactly where their produce comes from.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="lp-about-card">
+                    <div class="lp-about-icon earth"><i class="bi bi-patch-check"></i></div>
+                    <h5>Verified trust</h5>
+                    <p class="text-muted small mb-0">Our verification process helps buyers and farmers trade with confidence. Specialists earn trust badges that highlight their expertise and experience.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="lp-about-card">
+                    <div class="lp-about-icon green"><i class="bi bi-truck"></i></div>
+                    <h5>Fresh delivery</h5>
+                    <p class="text-muted small mb-0">Order with secure M-Pesa payments, track your purchases, and receive produce picked at peak freshness, ready for your table or business.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services -->
+<section class="lp-section lp-services" id="services">
+    <div class="container">
+        <div class="row align-items-end justify-content-between mb-5 g-3">
+            <div class="col-lg-7">
+                <span class="lp-section-label">Our services</span>
+                <h2 class="lp-section-title brand-font mb-2">Everything your farm business needs</h2>
+                <p class="lp-section-desc mb-0">Four integrated services work together so you can sell, shop, learn, and pay, whether you run a farm, feed a family, or advise growers across the region.</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-xl-3">
+                <article class="lp-service-card">
+                    <div class="lp-service-icon s1"><i class="bi bi-shop-window"></i></div>
+                    <h4>Marketplace</h4>
+                    <p>Discover groceries, meat, and dairy from farmers near you. Filter by category, compare prices, and add items to your cart in seconds.</p>
+                    <a href="{% url 'product_list' %}" class="lp-service-link">Explore marketplace <i class="bi bi-arrow-right"></i></a>
+                </article>
+            </div>
+            <div class="col-md-6 col-xl-3">
+                <article class="lp-service-card">
+                    <div class="lp-service-icon s2"><i class="bi bi-person-badge"></i></div>
+                    <h4>Farmer Portal</h4>
+                    <p>Upload your harvest, set quantities and units, and manage listings from one dashboard. Reach buyers across Yatta and beyond without leaving the farm.</p>
+                    <a href="{% url 'register' %}" class="lp-service-link">Start selling <i class="bi bi-arrow-right"></i></a>
+                </article>
+            </div>
+            <div class="col-md-6 col-xl-3">
+                <article class="lp-service-card">
+                    <div class="lp-service-icon s3"><i class="bi bi-chat-left-text"></i></div>
+                    <h4>Advisory Services</h4>
+                    <p>Book appointments with crop, livestock, and dairy experts. Get tailored advice on planting, animal health, and getting the best price at market.</p>
+                    <a href="{% url 'specialist_list' %}" class="lp-service-link">Find a specialist <i class="bi bi-arrow-right"></i></a>
+                </article>
+            </div>
+            <div class="col-md-6 col-xl-3">
+                <article class="lp-service-card">
+                    <div class="lp-service-icon s4"><i class="bi bi-shield-check"></i></div>
+                    <h4>Secure Payments</h4>
+                    <p>Pay safely through M-Pesa STK Push at checkout. Farmers receive payments promptly, and buyers get confirmation the moment a transaction completes.</p>
+                    <a href="{% url 'register' %}" class="lp-service-link">Get started <i class="bi bi-arrow-right"></i></a>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="lp-section lp-products" id="products">
+    <div class="container">
+        <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-5">
+            <div>
+                <span class="lp-section-label">Fresh picks</span>
+                <h2 class="lp-section-title brand-font mb-2">Featured Products</h2>
+                <p class="lp-section-desc mb-0">Fresh listings from local farmers, including groceries, meat, and dairy updated daily. The carousel starts sliding as soon as you open the page.</p>
+            </div>
+            <a href="{% url 'product_list' %}" class="btn btn-brand px-4 py-2">
+                View all products <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+        {% if featured_products %}
+        <div class="lp-products-carousel" id="lp-products-carousel">
+            <div class="lp-products-viewport">
+                <div class="lp-products-track" id="lp-products-track">
+                    {% for product in featured_products %}
+                    <div class="lp-product-slide">
+                        <article class="lp-product-card">
+                    <div class="lp-product-img-wrap">
+                        {% if product.product_image %}
+                        <img src="{{ product.product_image.url }}" alt="{{ product.name }}">
+                        {% else %}
+                        <div class="lp-product-img-placeholder"><i class="bi bi-basket3"></i></div>
+                        {% endif %}
+                        <span class="lp-product-badge">{{ product.get_category_display }}</span>
+                    </div>
+                    <div class="lp-product-body">
+                        <h5>{{ product.name }}</h5>
+                        <p class="lp-product-farmer">by {{ product.farmer.get_full_name|default:product.farmer.username }}</p>
+                        <div class="lp-product-footer">
+                            <span class="lp-product-price">KES {{ product.price }}</span>
+                            <span class="lp-product-unit">/ {{ product.unit }}</span>
+                        </div>
+                    </div>
+                        </article>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="lp-carousel-dots" id="lp-carousel-dots" aria-hidden="true"></div>
+        </div>
+        {% else %}
+        <div class="text-center py-5 rounded-4" style="background: #fff; border: 2px dashed rgba(46,125,50,0.2);">
+            <i class="bi bi-basket3 display-4 text-success opacity-50"></i>
+            <p class="mt-3 text-muted mb-0">No products listed yet. Be the first farmer to <a href="{% url 'register' %}">register and list your harvest</a>.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="lp-section lp-steps" id="how-it-works">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="lp-section-label">Simple process</span>
+            <h2 class="lp-section-title brand-font">How It Works</h2>
+            <p class="lp-section-desc mx-auto">From registration to your first sale or purchase, YATTA DIGIFARM keeps every step simple. Follow these four stages to join Kenya's growing farm marketplace community.</p>
+        </div>
+        <div class="lp-steps-track">
+            <div class="lp-step-card">
+                <div class="lp-step-num">1</div>
+                <h5>Create account</h5>
+                <p>Choose your role as a farmer, buyer, or specialist and complete your profile with contact details and location.</p>
+            </div>
+            <div class="lp-step-card">
+                <div class="lp-step-num">2</div>
+                <h5>List or browse</h5>
+                <p>Farmers upload products with photos and prices. Buyers browse groceries, meat, and dairy by category and farmer.</p>
+            </div>
+            <div class="lp-step-card">
+                <div class="lp-step-num">3</div>
+                <h5>Connect &amp; advise</h5>
+                <p>Need expert help? Book a verified specialist for crop planning, livestock care, or advice on selling at the best price.</p>
+            </div>
+            <div class="lp-step-card">
+                <div class="lp-step-num">4</div>
+                <h5>Order &amp; pay</h5>
+                <p>Place your order and pay securely via M-Pesa. Farmers fulfil orders while buyers track delivery of fresh farm goods.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="lp-section lp-testimonials" id="testimonials">
+    <div class="container position-relative">
+        <div class="text-center mb-5">
+            <span class="lp-section-label" style="color: #A5D6A7;">Community voices</span>
+            <h2 class="lp-section-title brand-font text-white">What Farmers &amp; Buyers Say</h2>
+            <p class="mx-auto opacity-75" style="max-width: 36rem;">Real ratings and comments from farmers, buyers, and specialists who use YATTA DIGIFARM every day.</p>
+        </div>
+        {% if platform_reviews %}
+        <div class="lp-reviews-stage" id="lp-reviews-slider">
+            <button type="button" class="lp-reviews-nav-btn lp-reviews-prev" id="lp-reviews-prev" aria-label="Previous review">
+                <i class="bi bi-chevron-left"></i>
+            </button>
+            <div class="lp-reviews-viewport">
+                <div class="lp-reviews-panels" id="lp-reviews-panels">
+                    {% for review in platform_reviews %}
+                    <div class="lp-review-panel{% if forloop.first %} is-active{% endif %}" data-index="{{ forloop.counter0 }}">
+                        {% include 'partials/landing_review_card.html' %}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            <button type="button" class="lp-reviews-nav-btn lp-reviews-next" id="lp-reviews-next" aria-label="Next review">
+                <i class="bi bi-chevron-right"></i>
+            </button>
+            <div class="lp-reviews-progress" id="lp-reviews-progress" role="tablist"></div>
+            <p class="lp-reviews-counter" id="lp-reviews-counter">1 / {{ platform_reviews|length }}</p>
+        </div>
+        {% else %}
+        <div class="lp-reviews-empty mx-auto" style="max-width: 32rem;">
+            <p class="mb-2 opacity-90">No written reviews yet. Be among the first to share your experience after shopping or selling on the platform.</p>
+            <a href="{% url 'register' %}" class="btn btn-light btn-sm mt-2">Join and leave a review</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- CTA -->
+<div class="container">
+    <div class="lp-cta-banner">
+        <h3 class="brand-font">Launch your farm business. Grow with YATTA DIGIFARM.</h3>
+        <p class="text-muted mb-4 mx-auto" style="max-width: 32rem;">Create your free account today. List your first product, place your first order, or offer specialist advice and become part of a marketplace built for Kenyan agriculture.</p>
+        <a href="{% url 'register' %}" class="btn btn-brand btn-lg px-5">
+            <i class="bi bi-rocket-takeoff me-2"></i>Get Started Free
+        </a>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="lp-footer" id="contact">
+    <div class="container">
+        <div class="row g-4 g-lg-5">
+            <div class="col-lg-4">
+                <div class="lp-footer-brand">
+                    <span class="logo-mark"><i class="bi bi-tree-fill"></i></span>
+                    YATTA DIGIFARM
+                </div>
+                <p class="small mb-4">YATTA DIGIFARM empowers agriculture through technology. We connect farmers, buyers, and specialists across Kenya so fresh food moves fairly from farm to table.</p>
+                <div class="lp-social">
+                    <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h5>Quick links</h5>
+                <ul class="lp-footer-links">
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'product_list' %}">Marketplace</a></li>
+                    <li><a href="{% url 'specialist_list' %}">Specialists</a></li>
+                    <li><a href="{% url 'register' %}">Register</a></li>
+                    <li><a href="{% url 'login' %}">Login</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-3">
+                <h5>Explore</h5>
+                <ul class="lp-footer-links">
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#products">Featured products</a></li>
+                    <li><a href="#how-it-works">How it works</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3">
+                <h5>Contact us</h5>
+                <ul class="lp-footer-links">
+                    <li><i class="bi bi-envelope me-2"></i><a href="mailto:support@yattadigifarm.co.ke">support@yattadigifarm.co.ke</a></li>
+                    <li><i class="bi bi-telephone me-2"></i><a href="tel:+254700000000">+254 700 000 000</a></li>
+                    <li><i class="bi bi-geo-alt me-2"></i>Yatta, Machakos County, Kenya</li>
+                </ul>
+            </div>
+        </div>
+        <div class="lp-footer-bottom">
+            <small>&copy; 2026 YATTA DIGIFARM. Empowering Agriculture. All rights reserved.</small>
+        </div>
+    </div>
+</footer>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+    /* Smooth anchor scrolling */
+    document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+        anchor.addEventListener('click', function (e) {
+            var target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    /* Animated live marketplace counters */
+    function animateCounter(el) {
+        var target = parseInt(el.getAttribute('data-target'), 10) || 0;
+        var duration = 2000;
+        var startTime = null;
+        function tick(now) {
+            if (!startTime) startTime = now;
+            var progress = Math.min((now - startTime) / duration, 1);
+            var eased = 1 - Math.pow(1 - progress, 3);
+            var value = Math.floor(eased * target);
+            el.textContent = value + (target > 0 ? '+' : '');
+            if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+    }
+
+    var statsBlock = document.getElementById('lp-live-stats');
+    if (statsBlock) {
+        var countersStarted = false;
+        var statsObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting && !countersStarted) {
+                    countersStarted = true;
+                    statsBlock.querySelectorAll('.lp-counter').forEach(animateCounter);
+                    statsObserver.disconnect();
+                }
+            });
+        }, { threshold: 0.4 });
+        statsObserver.observe(statsBlock);
+    }
+
+    /* Featured products carousel — auto-slides on page load */
+    var carousel = document.getElementById('lp-products-carousel');
+    var track = document.getElementById('lp-products-track');
+    var dotsWrap = document.getElementById('lp-carousel-dots');
+    if (carousel && track && track.children.length) {
+        var slides = Array.from(track.children);
+        var index = 0;
+        var timer = null;
+
+        function slidesPerView() {
+            if (window.innerWidth < 576) return 1;
+            if (window.innerWidth < 992) return 2;
+            return 3;
+        }
+
+        function maxIndex() {
+            return Math.max(0, slides.length - slidesPerView());
+        }
+
+        function goTo(i) {
+            index = Math.max(0, Math.min(i, maxIndex()));
+            var slideWidth = slides[0].offsetWidth + 20;
+            track.style.transform = 'translateX(-' + (index * slideWidth) + 'px)';
+            if (dotsWrap) {
+                dotsWrap.querySelectorAll('.lp-carousel-dot').forEach(function (dot, d) {
+                    dot.classList.toggle('active', d === index);
+                });
+            }
+        }
+
+        function buildDots() {
+            if (!dotsWrap) return;
+            dotsWrap.innerHTML = '';
+            var total = maxIndex() + 1;
+            for (var d = 0; d < total; d++) {
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'lp-carousel-dot' + (d === 0 ? ' active' : '');
+                btn.setAttribute('aria-label', 'Go to slide ' + (d + 1));
+                (function (dotIndex) {
+                    btn.addEventListener('click', function () {
+                        goTo(dotIndex);
+                        resetTimer();
+                    });
+                })(d);
+                dotsWrap.appendChild(btn);
+            }
+        }
+
+        function next() {
+            goTo(index >= maxIndex() ? 0 : index + 1);
+        }
+
+        function resetTimer() {
+            if (timer) clearInterval(timer);
+            timer = setInterval(next, 4000);
+        }
+
+        buildDots();
+        goTo(0);
+        resetTimer();
+
+        window.addEventListener('resize', function () {
+            buildDots();
+            goTo(Math.min(index, maxIndex()));
+        });
+
+        carousel.addEventListener('mouseenter', function () { clearInterval(timer); });
+        carousel.addEventListener('mouseleave', resetTimer);
+    }
+
+    /* Reviews stack slider — slides in from the right */
+    var reviewsSlider = document.getElementById('lp-reviews-slider');
+    var reviewPanels = document.getElementById('lp-reviews-panels');
+    if (reviewsSlider && reviewPanels) {
+        var panels = Array.from(reviewPanels.querySelectorAll('.lp-review-panel'));
+        var current = 0;
+        var reviewTimer = null;
+        var progressWrap = document.getElementById('lp-reviews-progress');
+        var counterEl = document.getElementById('lp-reviews-counter');
+        var prevBtn = document.getElementById('lp-reviews-prev');
+        var nextBtn = document.getElementById('lp-reviews-next');
+
+        function buildProgress() {
+            if (!progressWrap) return;
+            progressWrap.innerHTML = '';
+            panels.forEach(function (_, i) {
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.setAttribute('aria-label', 'Review ' + (i + 1));
+                if (i === 0) btn.classList.add('active');
+                btn.addEventListener('click', function () { goTo(i); resetReviewTimer(); });
+                progressWrap.appendChild(btn);
+            });
+        }
+
+        function updateUI() {
+            if (counterEl) counterEl.textContent = (current + 1) + ' / ' + panels.length;
+            if (progressWrap) {
+                progressWrap.querySelectorAll('button').forEach(function (btn, i) {
+                    btn.classList.toggle('active', i === current);
+                });
+            }
+        }
+
+        function goTo(nextIndex) {
+            if (panels.length < 2) return;
+            var prev = current;
+            current = (nextIndex + panels.length) % panels.length;
+            panels[prev].classList.remove('is-active', 'is-next');
+            panels[prev].classList.add('is-leaving');
+            panels.forEach(function (p, i) {
+                p.classList.remove('is-next');
+                if (i === current) p.classList.add('is-active');
+                else if (i === (current + 1) % panels.length) p.classList.add('is-next');
+            });
+            setTimeout(function () {
+                panels[prev].classList.remove('is-leaving');
+            }, 700);
+            updateUI();
+        }
+
+        function nextReview() { goTo(current + 1); }
+        function prevReview() { goTo(current - 1); }
+
+        function resetReviewTimer() {
+            if (reviewTimer) clearInterval(reviewTimer);
+            if (panels.length > 1) reviewTimer = setInterval(nextReview, 6000);
+        }
+
+        if (panels.length <= 1) {
+            if (prevBtn) prevBtn.style.display = 'none';
+            if (nextBtn) nextBtn.style.display = 'none';
+            if (progressWrap) progressWrap.style.display = 'none';
+        } else {
+            buildProgress();
+            panels.forEach(function (p, i) {
+                if (i === 1) p.classList.add('is-next');
+            });
+            resetReviewTimer();
+        }
+        updateUI();
+
+        if (prevBtn) prevBtn.addEventListener('click', function () { prevReview(); resetReviewTimer(); });
+        if (nextBtn) nextBtn.addEventListener('click', function () { nextReview(); resetReviewTimer(); });
+        reviewsSlider.addEventListener('mouseenter', function () { clearInterval(reviewTimer); });
+        reviewsSlider.addEventListener('mouseleave', resetReviewTimer);
+    }
+})();
+</script>
+{% endblock %}

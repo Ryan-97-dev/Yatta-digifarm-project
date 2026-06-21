@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}My Products - YATTA DIGIFARM{% endblock %}
+
+{% block content %}
+<div class="row mb-4 align-items-center">
+    <div class="col-md-8">
+        <h2 class="brand-font">My Products</h2>
+        <p class="text-muted">Manage every harvest item listed for buyers in the marketplace.</p>
+    </div>
+    <div class="col-md-4 text-md-end">
+        <a href="{% url 'add_product' %}" class="btn btn-brand"><i class="bi bi-plus-circle me-2"></i>Add Product</a>
+    </div>
+</div>
+
+{% include 'users/farmer_nav.html' %}
+
+<div class="glass-card p-4 mb-4">
+    <form class="row g-3">
+        <div class="col-md-5">
+            <input name="q" value="{{ search_query }}" class="form-control" placeholder="Search products" aria-label="Search products">
+        </div>
+        <div class="col-md-4">
+            <select name="category" class="form-select">
+                <option value="">All categories</option>
+                {% for code, label in categories %}
+                    <option value="{{ code }}" {% if code == selected_category %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3 text-md-end">
+            <button type="submit" class="btn btn-outline-success">Filter</button>
+        </div>
+    </form>
+</div>
+
+{% if products %}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+        {% for product in products %}
+            <div class="col">
+                <div class="glass-card h-100 p-3">
+                    {% if product.product_image %}
+                        <img src="{{ product.product_image.url }}" class="img-fluid rounded-4 mb-3" alt="{{ product.name }}">
+                    {% endif %}
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h5 class="mb-1">{{ product.name }}</h5>
+                        <span class="badge {% if product.is_available %}bg-success{% else %}bg-secondary{% endif %}">{{ product.inventory_status }}</span>
+                    </div>
+                    <p class="small text-muted mb-2">{{ product.get_category_display }} • {{ product.unit }} • KES {{ product.price }}</p>
+                    <p class="text-smaller mb-2">{{ product.description|truncatechars:100 }}</p>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <span class="badge bg-info">{{ product.get_freshness_display }}</span>
+                        <span class="badge bg-light text-dark">{{ product.quantity_available|floatformat:0 }} available</span>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <a href="{% url 'edit_product' product.pk %}" class="btn btn-outline-success btn-sm flex-grow-1">Edit</a>
+                        <a href="{% url 'delete_product' product.pk %}" class="btn btn-danger btn-sm flex-grow-1">Remove</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-light" role="alert">
+        You don’t have any published products yet. Add your first listing so buyers can discover your harvest.
+    </div>
+{% endif %}
+{% endblock %}

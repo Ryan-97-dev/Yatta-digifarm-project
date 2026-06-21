@@ -1,0 +1,178 @@
+{% extends 'users/admin_base.html' %}
+
+{% block title %}Admin Dashboard - YATTA DIGIFARM{% endblock %}
+
+{% block content %}
+<div class="rounded-4 mb-5" style="padding: 2rem 1.5rem; background: linear-gradient(135deg, rgba(80,73,229,0.95), rgba(4,213,183,0.9)); color:#fff;">
+    <div class="row align-items-center">
+        <div class="col-md-12">
+            <h1 class="display-5 fw-bold">Admin Control Center</h1>
+            <p class="lead text-white-75">A vibrant command dashboard for managing users, products, orders, and advisory insights in one place.</p>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-3 col-md-6">
+        <div class="p-4 rounded-4 text-white" style="background: linear-gradient(135deg, #ff9a8b 0%, #fecfef 100%); box-shadow: 0 20px 40px rgba(255,154,139,0.18);">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <div>
+                    <h6 class="text-uppercase mb-1">Total Users</h6>
+                    <h2 class="mb-0">{{ total_users }}</h2>
+                </div>
+                <i class="bi bi-people-fill fs-1"></i>
+            </div>
+            <div class="small opacity-75">Buyers {{ total_buyers }} · Farmers {{ total_farmers }} · Specialists {{ total_specialists }}</div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="p-4 rounded-4 text-white" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); box-shadow: 0 20px 40px rgba(79,172,254,0.18);">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <div>
+                    <h6 class="text-uppercase mb-1">Products</h6>
+                    <h2 class="mb-0">{{ total_products }}</h2>
+                </div>
+                <i class="bi bi-bag-fill fs-1"></i>
+            </div>
+            <div class="small opacity-75">Live marketplace inventory</div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="p-4 rounded-4 text-white" style="background: linear-gradient(135deg, #7f00ff 0%, #e100ff 100%); box-shadow: 0 20px 40px rgba(127,0,255,0.18);">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <div>
+                    <h6 class="text-uppercase mb-1">Orders</h6>
+                    <h2 class="mb-0">{{ total_orders }}</h2>
+                </div>
+                <i class="bi bi-receipt-cutoff fs-1"></i>
+            </div>
+            <div class="small opacity-75">Pending: {{ total_pending_orders }}</div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="p-4 rounded-4 text-white" style="background: linear-gradient(135deg, #febb4c 0%, #ff7aad 100%); box-shadow: 0 20px 40px rgba(254,187,76,0.18);">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <div>
+                    <h6 class="text-uppercase mb-1">Revenue</h6>
+                    <h2 class="mb-0">KES {{ total_revenue }}</h2>
+                </div>
+                <i class="bi bi-currency-dollar fs-1"></i>
+            </div>
+            <div class="small opacity-75">Gross sales · Commission KES {{ total_platform_commission|floatformat:2 }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-lg-6">
+        <div class="p-4 rounded-4" style="background: radial-gradient(circle at top left, rgba(90,255,199,0.18), transparent 45%), #0d1b2a; box-shadow: 0 20px 50px rgba(13,27,42,0.2);">
+            <div class="d-flex align-items-start justify-content-between mb-4">
+                <div>
+                    <h4 class="brand-font text-white">Quick Actions</h4>
+                    <p class="text-white-50 mb-0">Manage the system fast from your admin workspace.</p>
+                </div>
+                <i class="bi bi-speedometer2 fs-1 text-white-50"></i>
+            </div>
+            <div class="row g-3">
+                <div class="col-6">
+                    <a href="{% url 'admin_users' %}" class="btn btn-outline-light w-100 py-3">Users</a>
+                </div>
+                <div class="col-6">
+                    <a href="{% url 'admin_products' %}" class="btn btn-outline-light w-100 py-3">Products</a>
+                </div>
+                <div class="col-6">
+                    <a href="{% url 'admin_orders' %}" class="btn btn-outline-light w-100 py-3">Orders</a>
+                </div>
+                <div class="col-6">
+                    <a href="{% url 'admin_transactions' %}" class="btn btn-outline-light w-100 py-3">Transactions</a>
+                </div>
+                <div class="col-6">
+                    <a href="{% url 'admin_reports' %}" class="btn btn-outline-light w-100 py-3">Reports</a>
+                </div>
+                <div class="col-6">
+                    <a href="{% url 'admin_settings' %}" class="btn btn-outline-light w-100 py-3">Settings</a>
+                </div>
+                <div class="col-6">
+                    <a href="{% url 'admin_announcements' %}" class="btn btn-outline-light w-100 py-3">Announcements</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="p-4 rounded-4" style="background: radial-gradient(circle at top right, rgba(255,255,255,0.12), transparent 40%), #102a43; box-shadow: 0 20px 50px rgba(16,42,67,0.2);">
+            <h4 class="brand-font text-white mb-3">Platform Pulse</h4>
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <div>
+                    <h5 class="text-white mb-1">Appointments</h5>
+                    <small class="text-white-50">Total scheduled advisory sessions</small>
+                </div>
+                <span class="badge bg-gradient-success py-2 px-3">{{ total_appointments }}</span>
+            </div>
+            <div class="progress mb-3" style="height: 10px; background: rgba(255,255,255,0.08);">
+                <div class="progress-bar" role="progressbar" style="width: 80%; background: linear-gradient(90deg, #4facfe, #00f2fe);"></div>
+            </div>
+            <p class="text-white-50 mb-0">Track recent customer and specialist activity across the platform.</p>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-xl-4">
+        <div class="p-4 rounded-4" style="background: #fff; box-shadow: 0 20px 50px rgba(15,23,42,0.08);">
+            <h5 class="brand-font mb-4">Recent Signups</h5>
+            <ul class="list-group list-group-flush">
+                {% for user_item in recent_users %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center border-0 px-0 py-3">
+                        <div>
+                            <strong>{{ user_item.username }}</strong>
+                            <div class="small text-muted">{{ user_item.display_role }} · {{ user_item.date_joined|date:'M d, Y' }}</div>
+                        </div>
+                        <span class="badge rounded-pill bg-primary">{{ user_item.role }}</span>
+                    </li>
+                {% empty %}
+                    <li class="list-group-item border-0 px-0 py-3 text-muted">No recent signups.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    <div class="col-xl-4">
+        <div class="p-4 rounded-4" style="background: #fff; box-shadow: 0 20px 50px rgba(15,23,42,0.08);">
+            <h5 class="brand-font mb-4">Recent Orders</h5>
+            <ul class="list-group list-group-flush">
+                {% for order in recent_orders %}
+                    <li class="list-group-item border-0 px-0 py-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="fw-bold">Order #{{ order.id }}</div>
+                                <div class="small text-muted">{{ order.buyer.username }} · {{ order.created_at|date:'M d, Y' }}</div>
+                            </div>
+                            {% if order.status == 'pending' %}
+                                <span class="badge bg-warning">{{ order.get_status_display }}</span>
+                            {% else %}
+                                <span class="badge bg-success">{{ order.get_status_display }}</span>
+                            {% endif %}
+                        </div>
+                    </li>
+                {% empty %}
+                    <li class="list-group-item border-0 px-0 py-3 text-muted">No recent orders.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    <div class="col-xl-4">
+        <div class="p-4 rounded-4" style="background: #fff; box-shadow: 0 20px 50px rgba(15,23,42,0.08);">
+            <h5 class="brand-font mb-4">Recent Appointments</h5>
+            <ul class="list-group list-group-flush">
+                {% for appointment in recent_appointments %}
+                    <li class="list-group-item border-0 px-0 py-3">
+                        <div class="fw-bold">{{ appointment.topic|truncatechars:40 }}</div>
+                        <div class="small text-muted">{{ appointment.farmer.username }} &mdash; {{ appointment.specialist.user.username }} · {{ appointment.appointment_date|date:'M d' }}</div>
+                    </li>
+                {% empty %}
+                    <li class="list-group-item border-0 px-0 py-3 text-muted">No recent appointments.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

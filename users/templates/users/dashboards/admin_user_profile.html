@@ -1,0 +1,56 @@
+{% extends 'users/admin_base.html' %}
+{% block title %}User Profile - YATTA DIGIFARM Admin{% endblock %}
+{% block admin_content %}
+<div class="mb-4">
+    <a href="{% url 'admin_users' %}" class="btn btn-outline-primary rounded-pill px-4 shadow-sm">&larr; Back to Users</a>
+    <h1 class="h3 mb-2">{{ user_obj.get_full_name|default:user_obj.username }}</h1>
+    <p class="text-muted">{{ user_obj.email }} · {{ user_obj.get_role_display }}</p>
+</div>
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card rounded-4 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Account details</h5>
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Status</dt><dd class="col-sm-8">{{ user_obj.get_account_status_display }}</dd>
+                    <dt class="col-sm-4">Phone</dt><dd class="col-sm-8">{{ user_obj.phone_number|default:'—' }}</dd>
+                    <dt class="col-sm-4">Location</dt><dd class="col-sm-8">{{ user_obj.location|default:'—' }}</dd>
+                    <dt class="col-sm-4">Joined</dt><dd class="col-sm-8">{{ user_obj.date_joined|date:'M d, Y' }}</dd>
+                </dl>
+            </div>
+            <div class="card-footer bg-white border-0 d-flex gap-2">
+                {% if user_obj.account_status != 'approved' %}
+                <form action="{% url 'approve_user' user_obj.pk %}" method="post">{% csrf_token %}
+                    <button class="btn btn-success">Approve</button>
+                </form>
+                {% endif %}
+                {% if user_obj.account_status != 'rejected' %}
+                <form action="{% url 'reject_user' user_obj.pk %}" method="post">{% csrf_token %}
+                    <button class="btn btn-danger">Reject</button>
+                </form>
+                {% endif %}
+                {% if user_obj.account_status != 'suspended' %}
+                <form action="{% url 'suspend_user' user_obj.pk %}" method="post">{% csrf_token %}
+                    <button class="btn btn-outline-warning">Suspend</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card rounded-4 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Profile summary</h5>
+                <p><strong>Role</strong><br>{{ user_obj.get_role_display }}</p>
+                <p><strong>Account type</strong><br>{{ user_obj.get_account_status_display }}</p>
+                {% if user_obj.role == 'specialist' and specialist_profile %}
+                <p><strong>Consultation fee</strong><br>KES {{ specialist_profile.consultation_fee|floatformat:2 }}</p>
+                {% endif %}
+                {% if user_obj.role == 'farmer' and products %}
+                <p><strong>Products</strong><br>{{ products.count }} active listings</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

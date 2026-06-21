@@ -1,0 +1,23 @@
+{% extends 'buyers/base_buyer.html' %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold mb-0">Notifications</h4>
+    <form method="post" action="{% url 'buyer_notifications_mark_read' %}">{% csrf_token %}
+        <input type="hidden" name="next" value="{% url 'buyer_notifications' %}">
+        <button type="submit" class="btn btn-outline-secondary btn-sm">Mark all as read</button>
+    </form>
+</div>
+<div class="panel-card">
+    <ul class="list-group list-group-flush">
+        {% for n in notifications %}
+        <li class="list-group-item {% if not n.is_read %}bg-light border-start border-success border-3{% endif %}">
+            <div>{{ n.message }}</div>
+            <small class="text-muted">{{ n.created_at|timesince }} ago · {{ n.get_type_display }}</small>
+        </li>
+        {% empty %}
+        <li class="list-group-item text-muted">No notifications.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

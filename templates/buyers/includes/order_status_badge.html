@@ -1,0 +1,9 @@
+{% if status == 'placed' %}<span class="badge bg-warning text-dark">Placed</span>
+{% elif status == 'payment_verified' %}<span class="badge bg-info text-dark">Payment verified</span>
+{% elif status == 'confirmed' %}<span class="badge bg-info text-dark">Confirmed</span>
+{% elif status == 'preparing' %}<span class="badge bg-primary">Preparing</span>
+{% elif status == 'dispatched' %}<span class="badge bg-primary">Dispatched</span>
+{% elif status == 'delivered' %}<span class="badge bg-success">Delivered</span>
+{% elif status == 'cancelled' %}<span class="badge bg-secondary">Cancelled</span>
+{% elif status == 'disputed' %}<span class="badge bg-danger">Disputed</span>
+{% else %}<span class="badge bg-secondary">{{ status }}</span>{% endif %}

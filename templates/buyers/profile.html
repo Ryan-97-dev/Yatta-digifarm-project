@@ -1,0 +1,46 @@
+{% extends 'buyers/base_buyer.html' %}
+{% block title %}Profile Settings{% endblock %}
+{% block content %}
+<h4 class="fw-bold mb-4">Profile &amp; Settings</h4>
+<div class="row g-4">
+    <div class="col-lg-4 text-center">
+        <div class="panel-card p-4">
+            {% if user.profile_photo %}<img src="{{ user.profile_photo.url }}" class="rounded-circle mb-3" width="120" height="120" style="object-fit:cover;">{% else %}<div class="rounded-circle bg-light d-inline-flex align-items-center justify-content-center mb-3" style="width:120px;height:120px;"><i class="bi bi-person fs-1 text-muted"></i></div>{% endif %}
+            <p class="fw-bold mb-0">{{ user.full_name }}</p>
+            <p class="text-muted small">{{ user.email }}</p>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <form method="post" enctype="multipart/form-data" class="panel-card p-4 mb-4">{% csrf_token %}
+            <input type="hidden" name="section" value="profile">
+            <h6 class="fw-bold mb-3">Edit profile</h6>
+            <div class="row g-3">
+                <div class="col-md-6"><label class="form-label">First name</label>{{ form.first_name }}</div>
+                <div class="col-md-6"><label class="form-label">Last name</label>{{ form.last_name }}</div>
+                <div class="col-md-6"><label class="form-label">Email</label>{{ form.email }}</div>
+                <div class="col-md-6"><label class="form-label">Phone</label>{{ form.phone_number }}</div>
+                <div class="col-md-6"><label class="form-label">County</label>{{ form.county }}</div>
+                <div class="col-12"><label class="form-label">Profile photo</label>{{ form.profile_photo }}</div>
+                <div class="col-12"><label class="form-label">Delivery address</label>{{ form.delivery_address }}</div>
+            </div>
+            <button type="submit" class="btn btn-brand mt-3">Save changes</button>
+        </form>
+        <form method="post" class="panel-card p-4 mb-4">{% csrf_token %}
+            <input type="hidden" name="section" value="password">
+            <h6 class="fw-bold mb-3">Change password</h6>
+            <div class="mb-3"><label class="form-label">Current password</label>{{ pwd_form.old_password }}</div>
+            <div class="mb-3"><label class="form-label">New password</label>{{ pwd_form.new_password1 }}</div>
+            <div class="mb-3"><label class="form-label">Confirm new password</label>{{ pwd_form.new_password2 }}</div>
+            <button type="submit" class="btn btn-outline-secondary">Update password</button>
+        </form>
+        <form method="post" class="panel-card p-4">{% csrf_token %}
+            <input type="hidden" name="section" value="prefs">
+            <h6 class="fw-bold mb-3">Notification preferences</h6>
+            <div class="form-check form-switch mb-2">{{ prefs_form.notify_order_status }} <label class="form-check-label">Order status updates</label></div>
+            <div class="form-check form-switch mb-2">{{ prefs_form.notify_payment }} <label class="form-check-label">Payment notifications</label></div>
+            <div class="form-check form-switch mb-3">{{ prefs_form.notify_announcements }} <label class="form-check-label">Platform announcements</label></div>
+            <button type="submit" class="btn btn-brand">Save preferences</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

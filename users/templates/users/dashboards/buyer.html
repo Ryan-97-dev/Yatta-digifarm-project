@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Buyer Dashboard - YATTA DIGIFARM{% endblock %}
+
+{% block content %}
+<div class="row mb-4 align-items-center">
+    <div class="col-md-8">
+        <h2 class="brand-font">Buyer Dashboard</h2>
+        <p class="text-muted">Welcome back, {{ user.username }}. Find fresh farm produce today.</p>
+    </div>
+    <div class="col-md-4 text-end">
+        <button class="btn btn-brand"><i class="bi bi-cart3 me-2"></i>Continue Shopping</button>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="glass-card p-4">
+            <h4 class="brand-font mb-4">My Orders</h4>
+            {% if orders %}
+                <div class="list-group list-group-flush">
+                {% for order in orders %}
+                    <div class="list-group-item bg-transparent px-0 py-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h6 class="mb-0">Order #{{ order.id }}</h6>
+                            <span class="badge {% if order.status == 'pending' %}bg-warning{% elif order.status == 'cancelled' %}bg-danger{% else %}bg-success{% endif %}">{{ order.get_status_display }}</span>
+                        </div>
+                        <div class="text-muted small mb-2">{{ order.created_at|date:"M d, Y H:i" }}</div>
+                        <ul class="list-unstyled small">
+                            {% for item in order.items.all %}
+                                <li>{{ item.quantity }}x {{ item.product.name }}</li>
+                            {% endfor %}
+                        </ul>
+                        <div class="fw-bold mt-2 text-success">Total: KES {{ order.total_amount }}</div>
+                        {% if order.payment %}
+                            <div class="small text-muted mt-1">
+                                Payment: {{ order.payment.get_status_display }}
+                                {% if order.payment.mpesa_receipt_number %}| Receipt: {{ order.payment.mpesa_receipt_number }}{% endif %}
+                                {% if order.payment.checkout_request_id %}| Checkout ID: {{ order.payment.checkout_request_id }}{% endif %}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+                </div>
+            {% else %}
+                <div class="alert alert-light text-center" role="alert">
+                    You haven't placed any orders yet. Start exploring the marketplace!
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="glass-card p-4 mb-4">
+            <h4 class="brand-font mb-4">Saved Items</h4>
+            <p class="text-muted small">No items saved.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

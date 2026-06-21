@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block title %}Appointments - YATTA DIGIFARM{% endblock %}
+
+{% block content %}
+<div class="row mb-4 align-items-center">
+    <div class="col-md-8">
+        <h2 class="brand-font">Appointments</h2>
+        <p class="text-muted">Keep track of consultations and book verified specialists for your farm needs.</p>
+    </div>
+</div>
+
+{% include 'users/farmer_nav.html' %}
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="glass-card p-4">
+            <h4 class="brand-font mb-3">Your appointments</h4>
+            {% if appointments %}
+                <div class="list-group list-group-flush">
+                    {% for appt in appointments %}
+                        <div class="list-group-item bg-transparent px-0 py-3">
+                            <div class="d-flex justify-content-between align-items-start gap-3">
+                                <div>
+                                    <h6 class="mb-1">{{ appt.topic }}</h6>
+                                    <small class="text-muted d-block">With {{ appt.specialist.user.full_name }} on {{ appt.appointment_date|date:"M d, Y" }}</small>
+                                    <small class="text-muted d-block">Consultation fee: KES {{ appt.specialist.consultation_fee|floatformat:2 }}</small>
+                                </div>
+                                <span class="badge {% if appt.status == 'pending' %}bg-warning{% elif appt.status == 'cancelled' %}bg-danger{% elif appt.status == 'confirmed' %}bg-primary{% else %}bg-success{% endif %}">{{ appt.get_status_display }}</span>
+                            </div>
+                            {% if appt.description %}
+                                <p class="text-muted small mt-2">{{ appt.description|truncatechars:120 }}</p>
+                            {% endif %}
+                            {% if appt.status == 'completed' %}
+                                {% if appt.has_consultation_payment and appt.consultation_payment.status == 'successful' %}
+                                    <span class="badge bg-success mt-2">Consultation paid</span>
+                                {% else %}
+                                    <div class="alert alert-warning mt-3 mb-0 py-2">
+                                        <div class="small fw-semibold mb-2">Consultation completed</div>
+                                        <a href="{% url 'consultation_payment' appt.pk %}" class="btn btn-brand btn-sm">Pay consultation fee</a>
+                                    </div>
+                                {% endif %}
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="alert alert-light mb-0" role="alert">
+                    No advisory appointments booked. Search verified specialists to schedule your first consultation.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="glass-card p-4 h-100">
+            <h4 class="brand-font mb-3">Find a specialist</h4>
+            <form class="row g-3 mb-4">
+                <div class="col-12">
+                    <input name="q" value="{{ search_query }}" class="form-control" placeholder="Search specialist name">
+                </div>
+                <div class="col-12">
+                    <select name="specialty" class="form-select">
+                        <option value="">All specialties</option>
+                        {% for code, label in specialty_choices %}
+                            <option value="{{ code }}" {% if code == selected_specialty %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-12 text-end">
+                    <button class="btn btn-outline-success btn-sm">Search</button>
+                </div>
+            </form>
+            {% if specialists %}
+                <div class="list-group list-group-flush">
+                    {% for specialist in specialists|slice:":5" %}
+                        <div class="list-group-item bg-transparent px-0 py-3">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h6 class="mb-1">{{ specialist.user.full_name }}</h6>
+                                    <p class="mb-1 text-muted small">{{ specialist.get_specialty_display }}</p>
+                                    <p class="mb-0 text-muted small">Fee: KES {{ specialist.consultation_fee|floatformat:2 }}</p>
+                                </div>
+                                <span class="badge bg-success">{{ specialist.years_experience }} yrs</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-2 mt-2">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <span class="small text-muted">{{ specialist.avg_rating|default:'No reviews yet' }}</span>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="alert alert-light mb-0" role="alert">
+                    No verified specialists match your search. Try adjusting the specialty filters.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

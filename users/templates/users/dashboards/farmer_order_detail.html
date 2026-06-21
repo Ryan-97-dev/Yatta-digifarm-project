@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block title %}Order {{ order.order_number }} - YATTA DIGIFARM{% endblock %}
+
+{% block content %}
+<div class="row mb-4 align-items-center">
+    <div class="col-md-8">
+        <h2 class="brand-font">Order {{ order.order_number }}</h2>
+        <p class="text-muted">Details for the buyer order and the products that were sold.</p>
+    </div>
+    <div class="col-md-4 text-md-end">
+        <a href="{% url 'farmer_orders' %}" class="btn btn-outline-secondary">Back to Orders</a>
+    </div>
+</div>
+
+{% if order.status == 'payment_verified' %}
+<div class="alert alert-warning d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div><strong>Action required:</strong> Payment verified — confirm this order.</div>
+    <form method="post" class="m-0">{% csrf_token %}<input type="hidden" name="action" value="approve"><button type="submit" class="btn btn-success">Confirm Order</button></form>
+</div>
+{% elif order.status == 'confirmed' %}
+<div class="alert alert-info d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div><strong>Next step:</strong> Start preparing this order.</div>
+    <form method="post" class="m-0">{% csrf_token %}<input type="hidden" name="action" value="mark_preparing"><button type="submit" class="btn btn-primary">Mark Preparing</button></form>
+</div>
+{% elif order.status == 'preparing' %}
+<div class="alert alert-info d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div><strong>Next step:</strong> Dispatch when the order leaves your farm.</div>
+    <form method="post" class="m-0">{% csrf_token %}<input type="hidden" name="action" value="mark_dispatched"><button type="submit" class="btn btn-primary">Mark Dispatched</button></form>
+</div>
+{% elif order.status == 'dispatched' %}
+<div class="alert alert-success d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div><strong>Out for delivery:</strong> Mark delivered once the buyer receives it.</div>
+    <form method="post" class="m-0">{% csrf_token %}<input type="hidden" name="action" value="mark_delivered"><button type="submit" class="btn btn-success">Mark Delivered</button></form>
+</div>
+{% endif %}
+
+{% include 'users/farmer_nav.html' %}
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="glass-card p-4">
+            <h4 class="brand-font mb-3">Order summary</h4>
+            <dl class="row mb-0">
+                <dt class="col-sm-4 text-muted">Buyer</dt>
+                <dd class="col-sm-8">{{ order.buyer.full_name }}</dd>
+                <dt class="col-sm-4 text-muted">Status</dt>
+                <dd class="col-sm-8">{% include 'buyers/includes/order_status_badge.html' with status=order.status %}</dd>
+                <dt class="col-sm-4 text-muted">Total</dt>
+                <dd class="col-sm-8">KES {{ order.total_amount|floatformat:2 }}</dd>
+                <dt class="col-sm-4 text-muted">Delivery</dt>
+                <dd class="col-sm-8">{{ order.delivery_location|default:'—' }}</dd>
+                <dt class="col-sm-4 text-muted">Placed</dt>
+                <dd class="col-sm-8">{{ order.created_at|date:"M d, Y H:i" }}</dd>
+                {% if order.confirmed_at %}
+                <dt class="col-sm-4 text-muted">Confirmed</dt>
+                <dd class="col-sm-8">{{ order.confirmed_at|date:"M d, Y H:i" }}</dd>
+                {% endif %}
+                {% if order.dispatched_at %}
+                <dt class="col-sm-4 text-muted">Dispatched</dt>
+                <dd class="col-sm-8">{{ order.dispatched_at|date:"M d, Y H:i" }}</dd>
+                {% endif %}
+                {% if order.delivered_at %}
+                <dt class="col-sm-4 text-muted">Delivered</dt>
+                <dd class="col-sm-8">{{ order.delivered_at|date:"M d, Y H:i" }}</dd>
+                {% endif %}
+            </dl>
+        </div>
+        <div class="glass-card p-4 mt-4">
+            <h4 class="brand-font mb-3">Items in order</h4>
+            {% for item in order.items.all %}
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    {% if item.product.product_image %}
+                        <img src="{{ item.product.product_image.url }}" alt="{{ item.product.name }}" class="rounded-4" style="width:80px; height:80px; object-fit:cover;">
+                    {% endif %}
+                    <div>
+                        <h5 class="mb-1">{{ item.product.name }}</h5>
+                        <p class="mb-1 text-muted">{{ item.quantity }} × {{ item.product.unit }} • KES {{ item.unit_price|floatformat:2 }}</p>
+                        <small class="text-muted">Subtotal: KES {{ item.subtotal|floatformat:2 }}</small>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="glass-card p-4">
+            <h5 class="brand-font mb-3">Buyer info</h5>
+            <p class="mb-1"><strong>Name</strong></p>
+            <p class="text-muted">{{ order.buyer.full_name }}</p>
+            <p class="mb-1"><strong>Email</strong></p>
+            <p class="text-muted">{{ order.buyer.email }}</p>
+            <p class="mb-1"><strong>Phone</strong></p>
+            <p class="text-muted">{{ order.buyer.phone_number|default:'N/A' }}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Checkout - YATTA DIGIFARM{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="glass-card p-5">
+            <h2 class="brand-font mb-4 text-success">Checkout</h2>
+            <p class="text-muted mb-4">Your delivery location is taken from your profile.</p>
+
+            <div class="mb-4 p-3 rounded-4 border">
+                <label class="form-label fw-bold">Delivery location</label>
+                {% if delivery_location %}
+                    <p class="mb-0">{{ delivery_location }}</p>
+                {% else %}
+                    <p class="text-danger mb-2">No delivery location on your profile.</p>
+                    <a href="{% url 'profile_edit' %}" class="btn btn-sm btn-outline-primary">Update profile</a>
+                {% endif %}
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-4">
+                    <label for="phone_number" class="form-label fw-bold">M-Pesa phone number</label>
+                    <input type="tel" class="form-control" id="phone_number" name="phone_number" value="{{ phone_number }}" placeholder="712345678" required>
+                </div>
+                <div class="mb-4">
+                    <label for="special_instructions" class="form-label fw-bold">Special instructions (optional)</label>
+                    <textarea class="form-control" id="special_instructions" name="special_instructions" rows="3"></textarea>
+                </div>
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle me-2"></i> Orders are split by farmer. M-Pesa STK Push starts on the next step.
+                </div>
+                <div class="d-grid gap-2 mt-4">
+                    <button type="submit" class="btn btn-brand btn-lg" {% if not delivery_location %}disabled{% endif %}>Place Order &amp; Pay</button>
+                    <a href="{% url 'view_cart' %}" class="btn btn-outline-secondary">Back to Cart</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

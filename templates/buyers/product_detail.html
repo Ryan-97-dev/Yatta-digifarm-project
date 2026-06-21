@@ -1,0 +1,51 @@
+{% extends 'buyers/base_buyer.html' %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-6">
+        {% if product.product_image %}
+        <img src="{{ product.product_image.url }}" class="img-fluid rounded-4 shadow-sm w-100" alt="{{ product.name }}">
+        {% else %}
+        <div class="bg-light rounded-4 d-flex align-items-center justify-content-center" style="height:360px;"><i class="bi bi-basket3 display-1 text-muted"></i></div>
+        {% endif %}
+    </div>
+    <div class="col-lg-6">
+        <span class="badge {{ freshness_class }} mb-2">{{ freshness }}</span>
+        <h3 class="fw-bold">{{ product.name }}</h3>
+        <p class="text-muted">{{ product.description }}</p>
+        <p class="fs-4 text-success fw-bold">KES {{ product.price }} <span class="fs-6 text-muted">/ {{ product.unit }}</span></p>
+        {% if product.harvest_date %}<p class="small"><strong>Harvest date:</strong> {{ product.harvest_date }}</p>{% endif %}
+        <p class="small"><strong>Stock:</strong> {% if product.is_available and product.quantity_available > 0 %}{{ product.quantity_available }} {{ product.unit }} available{% else %}Out of stock{% endif %}</p>
+        <div class="panel-card p-3 my-3">
+            <h6 class="fw-bold mb-2">Farmer</h6>
+            <div class="d-flex align-items-center gap-3">
+                {% if product.farmer.profile_photo %}<img src="{{ product.farmer.profile_photo.url }}" class="rounded-circle" width="56" height="56" style="object-fit:cover;">{% endif %}
+                <div>
+                    <div class="fw-semibold">{{ product.farmer.full_name }}</div>
+                    <div class="small text-muted">{{ farmer_profile.farm_name|default:"Farm" }} · {{ farmer_profile.county|default:product.farmer.county|default:product.farmer.location }}</div>
+                    <div class="small"><i class="bi bi-star-fill text-warning"></i> {{ farmer_rating }} ({{ farmer_review_count }} reviews)</div>
+                </div>
+            </div>
+        </div>
+        <form method="post" class="d-flex flex-wrap align-items-center gap-3">
+            {% csrf_token %}
+            <div class="input-group" style="max-width:140px;">
+                <button type="button" class="btn btn-outline-secondary" onclick="var i=document.getElementById('qty');if(i.value>1)i.value--">-</button>
+                <input type="number" name="quantity" id="qty" value="1" min="1" max="{{ product.quantity_available }}" class="form-control text-center">
+                <button type="button" class="btn btn-outline-secondary" onclick="var i=document.getElementById('qty');i.value++">+</button>
+            </div>
+            <button type="submit" name="action" value="cart" class="btn btn-brand">Add to Cart</button>
+            <button type="submit" name="action" value="buy_now" class="btn btn-outline-success">Buy Now</button>
+        </form>
+    </div>
+</div>
+<hr class="my-4">
+<h5 class="fw-bold mb-3">Reviews ({{ product_review_count }}) · {{ product_rating }} avg</h5>
+{% for r in reviews %}
+<div class="panel-card p-3 mb-2">
+    <strong>{{ r.reviewer.full_name }}</strong> · {% for i in "12345" %}{% if forloop.counter <= r.rating %}<i class="bi bi-star-fill text-warning"></i>{% endif %}{% endfor %}
+    <p class="mb-0 mt-1">{{ r.comment }}</p>
+    <small class="text-muted">{{ r.created_at|date:"M d, Y" }}</small>
+</div>
+{% empty %}<p class="text-muted">No reviews yet.</p>{% endfor %}
+{% endblock %}

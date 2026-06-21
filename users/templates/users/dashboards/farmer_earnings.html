@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Earnings - YATTA DIGIFARM{% endblock %}
+
+{% block content %}
+<div class="row mb-4 align-items-center">
+    <div class="col-md-8">
+        <h2 class="brand-font">Earnings</h2>
+        <p class="text-muted">Review your farm revenue and top-selling products.</p>
+    </div>
+</div>
+
+{% include 'users/farmer_nav.html' %}
+
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="glass-card p-4 text-center">
+            <h6 class="text-uppercase text-muted mb-3">Total confirmed sales</h6>
+            <h3 class="brand-font text-success">KES {{ confirmed_earnings|floatformat:2 }}</h3>
+            <p class="text-muted mb-0">Net earnings after {{ commission_rate }}% platform commission.</p>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="glass-card p-4 text-center">
+            <h6 class="text-uppercase text-muted mb-3">Last 30 days</h6>
+            <h3 class="brand-font text-primary">KES {{ recent_earnings|floatformat:2 }}</h3>
+            <p class="text-muted mb-0">Net income in the last month.</p>
+        </div>
+    </div>
+</div>
+
+<div class="glass-card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="brand-font mb-0">Top products</h4>
+        <a href="{% url 'farmer_products' %}" class="text-decoration-none">Manage products</a>
+    </div>
+    {% if top_products %}
+        <div class="row g-3 mt-3">
+            {% for product in top_products %}
+                <div class="col-md-4">
+                    <div class="p-3 rounded-4 border h-100">
+                        <h5 class="mb-1">{{ product.name }}</h5>
+                        <p class="text-muted mb-2">{{ product.get_category_display }}</p>
+                        <p class="mb-2 small">Stock: {{ product.quantity_available|floatformat:0 }}</p>
+                        <div class="fw-bold">Revenue: KES {{ product.revenue|default_if_none:0|floatformat:2 }}</div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-light mb-0" role="alert">
+            No sales recorded yet. Top products will appear once orders are fulfilled.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

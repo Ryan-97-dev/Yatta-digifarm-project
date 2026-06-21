@@ -1,0 +1,28 @@
+{% extends 'buyers/base_buyer.html' %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<h4 class="fw-bold mb-4">Checkout</h4>
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="panel-card p-4 mb-4">
+            <h6 class="fw-bold mb-3">Order Summary</h6>
+            {% for item in cart_items %}
+            <div class="d-flex justify-content-between border-bottom py-2">
+                <span>{{ item.product.name }} × {{ item.quantity }}</span>
+                <span>KES {{ item.subtotal }}</span>
+            </div>
+            {% endfor %}
+            <div class="d-flex justify-content-between pt-3 fw-bold fs-5 text-success">
+                <span>Total</span><span>KES {{ total }}</span>
+            </div>
+        </div>
+        <form method="post" class="panel-card p-4">{% csrf_token %}
+            <h6 class="fw-bold mb-3">Delivery Details</h6>
+            <div class="mb-3"><label class="form-label">Delivery address</label>{{ form.delivery_address }}</div>
+            <div class="mb-3"><label class="form-label">Special instructions</label>{{ form.special_instructions }}</div>
+            <div class="mb-3"><label class="form-label">M-Pesa phone number</label>{{ form.phone_number }}</div>
+            <button type="submit" class="btn btn-brand btn-lg">Place Order &amp; Pay</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

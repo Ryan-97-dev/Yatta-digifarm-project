@@ -1,0 +1,29 @@
+{% extends 'buyers/base_buyer.html' %}
+{% block title %}My Reviews{% endblock %}
+{% block content %}
+<h4 class="fw-bold mb-4">My Reviews</h4>
+<div class="panel-card">
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead class="table-light"><tr><th>Farmer</th><th>Product</th><th>Rating</th><th>Comment</th><th>Date</th><th></th></tr></thead>
+            <tbody>
+            {% for r in reviews %}
+            <tr>
+                <td>{{ r.product.farmer.full_name }}</td>
+                <td>{{ r.product.name }}</td>
+                <td>{% for i in "12345" %}{% if forloop.counter <= r.rating %}<i class="bi bi-star-fill text-warning"></i>{% else %}<i class="bi bi-star text-muted"></i>{% endif %}{% endfor %}</td>
+                <td>{{ r.comment|truncatewords:12 }}</td>
+                <td>{{ r.created_at|date:"M d, Y" }}</td>
+                <td>
+                    <a href="{% url 'buyer_review_edit' r.pk %}" class="btn btn-sm btn-outline-secondary">Edit</a>
+                    <a href="{% url 'buyer_review_delete' r.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6" class="text-center text-muted py-4">You have not submitted any reviews yet.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

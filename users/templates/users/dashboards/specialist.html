@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block title %}Specialist Dashboard - YATTA DIGIFARM{% endblock %}
+
+{% block content %}
+<div class="row mb-4 align-items-center">
+    <div class="col-md-8">
+        <h2 class="brand-font">Specialist Dashboard</h2>
+        <p class="text-muted">Welcome back, {{ user.username }}. Manage your appointments and advisories.</p>
+    </div>
+    <div class="col-md-4 text-end">
+        <a href="{% url 'manage_schedule' %}" class="btn btn-outline-success"><i class="bi bi-calendar-event me-2"></i>Manage Schedule</a>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="glass-card p-4">
+            <h6 class="text-uppercase text-muted mb-2">Consultation fee</h6>
+            <h3 class="brand-font text-success mb-0">KES {{ profile.consultation_fee|floatformat:2 }}</h3>
+            <small class="text-muted">Visible to farmers before booking</small>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="glass-card p-4">
+            <h6 class="text-uppercase text-muted mb-2">Total net earnings</h6>
+            <h3 class="brand-font text-primary mb-0">KES {{ consultation_earnings|floatformat:2 }}</h3>
+            <small class="text-muted">After platform commission on paid consultations</small>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="glass-card p-4">
+            <h6 class="text-uppercase text-muted mb-2">Last 30 days</h6>
+            <h3 class="brand-font text-success mb-0">KES {{ recent_consultation_earnings|floatformat:2 }}</h3>
+            <small class="text-muted">Recent consultation income</small>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="glass-card p-4">
+            <h4 class="brand-font mb-4">Upcoming Appointments</h4>
+            {% if appointments %}
+                <div class="list-group list-group-flush">
+                {% for appt in appointments %}
+                    <div class="list-group-item bg-transparent px-0 py-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <div>
+                                <h6 class="mb-0">{{ appt.topic }}</h6>
+                                <small class="text-muted">Farmer: {{ appt.farmer.get_full_name|default:appt.farmer.username }}</small>
+                            </div>
+                            <span class="badge {% if appt.status == 'pending' %}bg-warning{% elif appt.status == 'cancelled' %}bg-danger{% else %}bg-success{% endif %}">{{ appt.get_status_display }}</span>
+                        </div>
+                        <div class="text-muted small mb-2">
+                            <i class="bi bi-calendar"></i> {{ appt.appointment_date|date:"M d, Y" }}
+                            {% if appt.slot %}
+                            | <i class="bi bi-clock"></i> {{ appt.slot.start_time|time:"H:i" }} - {{ appt.slot.end_time|time:"H:i" }}
+                            {% endif %}
+                        </div>
+                        {% if appt.description %}
+                            <p class="small mb-3">"{{ appt.description }}"</p>
+                        {% endif %}
+                        
+                        {% if appt.status == 'pending' %}
+                            <div class="d-flex gap-2">
+                                <a href="{% url 'update_appointment_status' appt.pk 'confirmed' %}" class="btn btn-sm btn-success">Accept</a>
+                                <a href="{% url 'update_appointment_status' appt.pk 'cancelled' %}" class="btn btn-sm btn-outline-danger">Decline</a>
+                            </div>
+                        {% elif appt.status == 'confirmed' %}
+                            <a href="{% url 'update_appointment_status' appt.pk 'completed' %}" class="btn btn-sm btn-outline-primary">Mark as Completed</a>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+                </div>
+            {% else %}
+                <div class="alert alert-light text-center" role="alert">
+                    You have no upcoming appointments. Make sure your schedule is up to date.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="glass-card p-4">
+            <h4 class="brand-font mb-4">Messages</h4>
+            <p class="text-muted small">No new messages from farmers.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

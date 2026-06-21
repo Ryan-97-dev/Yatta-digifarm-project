@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Advisory Services - YATTA DIGIFARM{% endblock %}
+
+{% block content %}
+<div class="row mb-4 align-items-center">
+    <div class="col-md-6">
+        <h2 class="brand-font">Agricultural Specialists</h2>
+        <p class="text-muted">Book a consultation with verified agricultural experts.</p>
+    </div>
+    <div class="col-md-6 text-md-end">
+        <form class="d-flex justify-content-md-end gap-2" method="get">
+            <select name="specialty" class="form-select w-auto">
+                <option value="">All Specialties</option>
+                {% for code, name in specialties %}
+                    <option value="{{ code }}" {% if selected_specialty == code %}selected{% endif %}>{{ name }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-brand">Filter</button>
+        </form>
+    </div>
+</div>
+
+<div class="row g-4">
+    {% for specialist in specialists %}
+    <div class="col-md-4 col-lg-3">
+        <div class="glass-card h-100 p-4 text-center d-flex flex-column">
+            {% if specialist.user.profile_photo %}
+                <img src="{{ specialist.user.profile_photo.url }}" class="rounded-circle mb-3 mx-auto" alt="{{ specialist.user.username }}" style="width: 100px; height: 100px; object-fit: cover;">
+            {% else %}
+                <div class="rounded-circle bg-light d-flex justify-content-center align-items-center mb-3 mx-auto" style="width: 100px; height: 100px;">
+                    <i class="bi bi-person text-muted" style="font-size: 3rem;"></i>
+                </div>
+            {% endif %}
+            <h5 class="brand-font mb-1">{{ specialist.user.get_full_name|default:specialist.user.username }}</h5>
+            <div class="mb-2">
+                <span class="badge bg-success-subtle text-success me-1">{{ specialist.get_specialty_display }}</span>
+                {% if specialist.is_verified %}
+                    <span class="badge bg-success-subtle text-success">Verified</span>
+                {% else %}
+                    <span class="badge bg-warning-subtle text-warning">Pending Verification</span>
+                {% endif %}
+            </div>
+            <p class="text-muted small mb-3">Consultation fee: <strong>KES {{ specialist.consultation_fee|floatformat:2 }}</strong></p>
+            <p class="text-muted small mb-3">{{ specialist.years_experience }} years experience</p>
+            <div class="mt-auto">
+                <a href="{% url 'specialist_detail' specialist.pk %}" class="btn btn-outline-success w-100">View Profile</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center py-5">
+        <i class="bi bi-person-x text-muted" style="font-size: 3rem;"></i>
+        <h4 class="text-muted mt-3">No specialists found.</h4>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

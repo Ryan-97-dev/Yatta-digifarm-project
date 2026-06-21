@@ -1,0 +1,49 @@
+{% extends 'users/admin_base.html' %}
+{% block title %}Product Detail - YATTA DIGIFARM Admin{% endblock %}
+{% block admin_content %}
+<div class="mb-4">
+    <a href="{% url 'admin_products' %}" class="btn btn-link">&larr; Back to Products</a>
+    <h1 class="h3 mb-1">{{ product.name }}</h1>
+    <p class="text-muted">{{ product.farmer.get_full_name|default:product.farmer.username }}</p>
+</div>
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card rounded-4 shadow-sm">
+            <div class="card-body">
+                <h5>Description</h5>
+                <p>{{ product.description }}</p>
+                <dl class="row">
+                    <dt class="col-sm-4">Category</dt><dd class="col-sm-8">{{ product.get_category_display }}</dd>
+                    <dt class="col-sm-4">Price</dt><dd class="col-sm-8">KES {{ product.price }}</dd>
+                    <dt class="col-sm-4">Stock</dt><dd class="col-sm-8">{{ product.quantity_available }}</dd>
+                    <dt class="col-sm-4">Status</dt><dd class="col-sm-8">{{ product.get_approval_status_display }}</dd>
+                    <dt class="col-sm-4">Created</dt><dd class="col-sm-8">{{ product.created_at|date:'M d, Y' }}</dd>
+                </dl>
+            </div>
+            <div class="card-footer bg-white border-0 d-flex gap-2">
+                {% if product.approval_status != 'approved' %}
+                <form action="{% url 'approve_product' product.pk %}" method="post">{% csrf_token %}
+                    <button class="btn btn-success">Approve</button>
+                </form>
+                {% endif %}
+                <form action="{% url 'remove_product' product.pk %}" method="post">{% csrf_token %}
+                    <button class="btn btn-danger">Remove</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card rounded-4 shadow-sm overflow-hidden">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" class="img-fluid" alt="{{ product.name }}">
+            {% endif %}
+            <div class="card-body">
+                <h5>Farmer</h5>
+                <p>{{ product.farmer.get_full_name|default:product.farmer.username }}</p>
+                <p><strong>Phone:</strong> {{ product.farmer.phone_number|default:'N/A' }}</p>
+                <p><strong>Email:</strong> {{ product.farmer.email }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

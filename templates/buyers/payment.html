@@ -1,0 +1,44 @@
+{% extends 'buyers/base_buyer.html' %}
+{% block title %}Payment{% endblock %}
+{% block content %}
+<h4 class="fw-bold mb-4">M-Pesa Payment · {{ order.order_number }}</h4>
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="panel-card p-4">
+            <p class="mb-3">Total to pay: <strong class="text-success fs-4">KES {{ order.total_amount }}</strong></p>
+            {% if payment_pending %}
+            <div id="payment-spinner" class="text-center py-5">
+                <div class="spinner-border text-success mb-3" role="status"></div>
+                <p class="fw-semibold">A payment prompt has been sent to your phone.</p>
+                <p class="small text-muted">Enter your M-Pesa PIN to complete the payment. You will be redirected once payment is confirmed.</p>
+            </div>
+            {% else %}
+            <form method="post">{% csrf_token %}
+                <label class="form-label">Phone number</label>
+                <input type="text" name="phone_number" value="{{ phone_number }}" class="form-control mb-3" placeholder="2547XXXXXXXX">
+                <button type="submit" class="btn btn-brand btn-lg w-100">Pay Now</button>
+            </form>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+{% if payment_pending %}
+<script>
+(function poll() {
+    fetch("{% url 'buyer_payment_status' order.pk %}")
+        .then(r => r.json())
+        .then(data => {
+            if (data.status === 'successful') {
+                window.location.href = "{% url 'buyer_payment_success' order.pk %}";
+            } else if (data.status === 'failed') {
+                document.getElementById('payment-spinner').innerHTML = '<p class="text-danger">Payment failed. Please try again.</p>';
+            } else {
+                setTimeout(poll, 3000);
+            }
+        });
+})();
+</script>
+{% endif %}
+{% endblock %}

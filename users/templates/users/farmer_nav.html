@@ -1,0 +1,11 @@
+<div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between mb-4 gap-3">
+    <div class="nav nav-pills flex-wrap">
+        <a class="nav-link {% if active_section == 'overview' %}active{% endif %}" href="{% url 'dashboard' %}">Overview</a>
+        <a class="nav-link {% if active_section == 'products' %}active{% endif %}" href="{% url 'farmer_products' %}">My Products</a>
+        <a class="nav-link {% if active_section == 'orders' %}active{% endif %}" href="{% url 'farmer_orders' %}">Orders</a>
+        <a class="nav-link {% if active_section == 'earnings' %}active{% endif %}" href="{% url 'farmer_earnings' %}">Earnings</a>
+        <a class="nav-link {% if active_section == 'appointments' %}active{% endif %}" href="{% url 'farmer_appointments' %}">Appointments</a>
+        <a class="nav-link {% if active_section == 'profile' %}active{% endif %}" href="{% url 'farmer_profile' %}">Profile</a>
+    </div>
+    <div class="small text-muted">Farmer Portal • Manage your farm from one place</div>
+</div>

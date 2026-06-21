@@ -1,0 +1,76 @@
+{% extends 'buyers/base_buyer.html' %}
+{% block title %}Browse Products{% endblock %}
+{% block content %}
+<h4 class="fw-bold mb-3">Browse Products</h4>
+<form method="get" class="panel-card p-3 mb-4">
+    <div class="row g-3 align-items-end">
+        <div class="col-md-5">
+            <label class="form-label small fw-semibold">Search</label>
+            <input type="search" name="q" value="{{ query }}" class="form-control" placeholder="Search by product name...">
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small fw-semibold">Min price</label>
+            <input type="number" name="min_price" value="{{ min_price }}" class="form-control" min="0" step="0.01">
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small fw-semibold">Max price</label>
+            <input type="number" name="max_price" value="{{ max_price }}" class="form-control" min="0" step="0.01">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small fw-semibold">County</label>
+            <select name="county" class="form-select">
+                <option value="">All counties</option>
+                {% for c in counties %}
+                <option value="{{ c }}" {% if county == c %}selected{% endif %}>{{ c }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label small fw-semibold">Sort by</label>
+            <select name="sort" class="form-select">
+                <option value="newest" {% if sort == 'newest' %}selected{% endif %}>Newest</option>
+                <option value="price_asc" {% if sort == 'price_asc' %}selected{% endif %}>Price Low to High</option>
+                <option value="price_desc" {% if sort == 'price_desc' %}selected{% endif %}>Price High to Low</option>
+                <option value="popular" {% if sort == 'popular' %}selected{% endif %}>Most Popular</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-brand w-100">Apply</button>
+        </div>
+    </div>
+</form>
+<div class="d-flex flex-wrap gap-2 mb-4">
+    <a href="?{% if query %}q={{ query }}&{% endif %}{% if county %}county={{ county }}&{% endif %}category=all" class="btn btn-sm {% if not category or category == 'all' %}btn-brand{% else %}btn-outline-secondary{% endif %} filter-pill">All</a>
+    <a href="?{% if query %}q={{ query }}&{% endif %}{% if county %}county={{ county }}&{% endif %}category=grocery" class="btn btn-sm {% if category == 'grocery' %}btn-brand{% else %}btn-outline-secondary{% endif %} filter-pill">Groceries</a>
+    <a href="?{% if query %}q={{ query }}&{% endif %}{% if county %}county={{ county }}&{% endif %}category=meat" class="btn btn-sm {% if category == 'meat' %}btn-brand{% else %}btn-outline-secondary{% endif %} filter-pill">Meat</a>
+    <a href="?{% if query %}q={{ query }}&{% endif %}{% if county %}county={{ county }}&{% endif %}category=dairy" class="btn btn-sm {% if category == 'dairy' %}btn-brand{% else %}btn-outline-secondary{% endif %} filter-pill">Dairy</a>
+</div>
+<div class="row g-3">
+    {% for card in product_cards %}
+    {% with p=card.product %}
+    <div class="col-sm-6 col-lg-4 col-xl-3">
+        <div class="product-card-buyer d-flex flex-column">
+            {% if p.product_image %}<img src="{{ p.product_image.url }}" alt="{{ p.name }}">{% else %}<div class="bg-light d-flex align-items-center justify-content-center" style="height:180px;"><i class="bi bi-basket3 fs-1 text-muted"></i></div>{% endif %}
+            <div class="p-3 flex-grow-1 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h6 class="fw-bold mb-0">{{ p.name }}</h6>
+                    <span class="badge {{ card.freshness_class }}">{{ card.freshness }}</span>
+                </div>
+                <p class="text-success fw-bold mb-1">KES {{ p.price }} / {{ p.unit }}</p>
+                <p class="small text-muted mb-1">{{ card.farmer_name }} · {{ card.county }}</p>
+                <p class="small mb-3"><i class="bi bi-star-fill text-warning"></i> {{ card.farmer_rating }} farmer · {{ card.avg_rating }} product</p>
+                <form method="post" action="{% url 'buyer_add_to_cart' p.pk %}" class="mt-auto d-grid gap-2">
+                    {% csrf_token %}
+                    <input type="hidden" name="quantity" value="1">
+                    <button type="submit" class="btn btn-sm btn-brand">Add to Cart</button>
+                    <a href="{% url 'buyer_product_detail' p.pk %}" class="btn btn-sm btn-outline-secondary">View Details</a>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endwith %}
+    {% empty %}
+    <div class="col-12"><div class="panel-card p-5 text-center text-muted">No products match your filters.</div></div>
+    {% endfor %}
+</div>
+{% endblock %}

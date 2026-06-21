@@ -1,0 +1,83 @@
+{% extends 'users/admin_base.html' %}
+{% block title %}Order Management - YATTA DIGIFARM Admin{% endblock %}
+{% block admin_content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-1">Order Management</h1>
+        <p class="text-muted">Monitor orders, disputes, and delivery progress.</p>
+    </div>
+</div>
+<form method="get" class="row g-3 mb-4">
+    <div class="col-md-3"><input type="text" class="form-control" name="q" value="{{ search_query }}" placeholder="Search orders"></div>
+    <div class="col-md-2">
+        <select class="form-select" name="status">
+            <option value="">All statuses</option>
+            <option value="pending" {% if selected_status == 'pending' %}selected{% endif %}>Pending</option>
+            <option value="confirmed" {% if selected_status == 'confirmed' %}selected{% endif %}>Confirmed</option>
+            <option value="ready" {% if selected_status == 'ready' %}selected{% endif %}>Ready</option>
+            <option value="delivered" {% if selected_status == 'delivered' %}selected{% endif %}>Delivered</option>
+            <option value="cancelled" {% if selected_status == 'cancelled' %}selected{% endif %}>Cancelled</option>
+            <option value="disputed" {% if selected_status == 'disputed' %}selected{% endif %}>Disputed</option>
+        </select>
+    </div>
+    <div class="col-md-2"><input type="date" class="form-control" name="start_date" value="{{ start_date }}"></div>
+    <div class="col-md-2"><input type="date" class="form-control" name="end_date" value="{{ end_date }}"></div>
+    <div class="col-md-3 d-flex gap-2">
+        <button class="btn btn-outline-secondary flex-grow-1" type="submit">Filter</button>
+        <a href="?export=csv" class="btn btn-outline-primary">Export</a>
+    </div>
+</form>
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card rounded-4 shadow-sm p-4">
+            <h6>Orders</h6>
+            <p class="h2 mb-0">{{ total_orders }}</p>
+            <small class="text-muted">Total orders in selected range</small>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card rounded-4 shadow-sm p-4">
+            <h6>Delivered</h6>
+            <p class="h2 mb-0">{{ delivered_orders }}</p>
+            <small class="text-muted">Orders successfully delivered</small>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card rounded-4 shadow-sm p-4">
+            <h6>Completion Rate</h6>
+            <p class="h2 mb-0">{{ completion_rate }}%</p>
+            <small class="text-muted">Confirmed and delivered</small>
+        </div>
+    </div>
+</div>
+<div class="table-responsive rounded-4 shadow-sm bg-white">
+    <table class="table table-hover mb-0 align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Order</th>
+                <th>Buyer</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td>{{ order.order_number }}</td>
+                <td>{{ order.buyer.get_full_name|default:order.buyer.username }}</td>
+                <td>KES {{ order.total_amount }}</td>
+                <td>{{ order.get_status_display }}</td>
+                <td>{{ order.created_at|date:'M d, Y' }}</td>
+                <td class="text-end">
+                    <a href="{% url 'admin_order_detail' order.pk %}" class="btn btn-sm btn-outline-secondary">View</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6" class="text-center text-muted py-4">No orders found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

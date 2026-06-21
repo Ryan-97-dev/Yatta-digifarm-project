@@ -1,0 +1,25 @@
+{% extends 'buyers/base_buyer.html' %}
+{% block title %}Payment Successful{% endblock %}
+{% block content %}
+<div class="text-center py-5">
+    <i class="bi bi-check-circle-fill text-success display-1"></i>
+    <h3 class="fw-bold mt-3">Payment Successful</h3>
+    <div class="alert alert-success d-inline-block mt-3 px-4 py-2">
+        Payment has been made successfully.
+    </div>
+    <p class="text-muted mt-3">Order <strong>{{ order.order_number }}</strong> has been confirmed.</p>
+    {% if payment and payment.mpesa_receipt_number %}<p>M-Pesa receipt: <code>{{ payment.mpesa_receipt_number }}</code></p>{% endif %}
+    <div class="panel-card p-4 text-start mx-auto mt-4" style="max-width:480px;">
+        <h6 class="fw-bold">Order summary</h6>
+        {% for item in order.items.all %}
+        <div class="d-flex justify-content-between small py-1"><span>{{ item.product.name }} ×{{ item.quantity }}</span><span>KES {{ item.subtotal }}</span></div>
+        {% endfor %}
+        <hr>
+        <div class="fw-bold d-flex justify-content-between"><span>Total</span><span>KES {{ order.total_amount }}</span></div>
+    </div>
+    <div class="d-flex gap-2 justify-content-center mt-4 flex-wrap">
+        <a href="{% url 'buyer_payment_receipt' order.pk %}" class="btn btn-outline-secondary">Download Receipt</a>
+        <a href="{% url 'buyer_browse_products' %}" class="btn btn-brand">Continue Shopping</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Appointments - YATTA DIGIFARM{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4">
+    <div>
+        <h1 class="brand-font mb-2">Appointment Management</h1>
+        <p class="text-muted mb-0">View, update, and remove advisory appointments from the system.</p>
+    </div>
+</div>
+
+<div class="list-group">
+    {% for appointment in appointments %}
+        <div class="list-group-item mb-3 p-4 rounded-4 shadow-sm">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center">
+                <div>
+                    <h5 class="mb-1">{{ appointment.topic }}</h5>
+                    <p class="mb-1 small text-muted">Farmer: {{ appointment.farmer.username }} · Specialist: {{ appointment.specialist.user.username }}</p>
+                    <p class="mb-0 small text-muted">Date: {{ appointment.appointment_date|date:'M d, Y' }}</p>
+                </div>
+                <div class="text-md-end mt-3 mt-md-0">
+                    {% if appointment.status == 'pending' %}
+                        <span class="badge bg-warning mb-2">{{ appointment.get_status_display }}</span>
+                    {% else %}
+                        <span class="badge bg-success mb-2">{{ appointment.get_status_display }}</span>
+                    {% endif %}
+                    <div class="d-flex gap-2 flex-wrap justify-content-end">
+                        <a href="{% url 'update_appointment_status_admin' appointment.pk 'confirmed' %}" class="btn btn-sm btn-outline-primary">Confirm</a>
+                        <a href="{% url 'update_appointment_status_admin' appointment.pk 'completed' %}" class="btn btn-sm btn-outline-success">Complete</a>
+                        <a href="{% url 'update_appointment_status_admin' appointment.pk 'cancelled' %}" class="btn btn-sm btn-outline-warning">Cancel</a>
+                        <a href="{% url 'delete_appointment' appointment.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="alert alert-info">No appointments found.</div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete {{ product.name }} - YATTA DIGIFARM{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="glass-card p-5 text-center">
+            <i class="bi bi-exclamation-triangle-fill text-danger" style="font-size: 4rem;"></i>
+            <h2 class="brand-font mt-3">Confirm Deletion</h2>
+            <p class="lead">Are you sure you want to delete <strong>"{{ product.name }}"</strong>?</p>
+            <p class="text-muted small">This action cannot be undone.</p>
+            
+            <form method="post" class="mt-4">
+                {% csrf_token %}
+                <div class="d-flex justify-content-center gap-3">
+                    <a href="{% url 'product_detail' product.pk %}" class="btn btn-outline-secondary px-4">Cancel</a>
+                    <button type="submit" class="btn btn-danger px-4">Yes, Delete</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

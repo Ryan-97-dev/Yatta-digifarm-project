@@ -1,0 +1,131 @@
+{% extends 'users/admin_base.html' %}
+{% block title %}Admin Reports - YATTA DIGIFARM{% endblock %}
+{% block admin_content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-1">Reports</h1>
+        <p class="text-muted">Platform performance and transaction trends.</p>
+    </div>
+    <div>
+        <a class="btn btn-outline-secondary" href="?range=week">Week</a>
+        <a class="btn btn-outline-secondary" href="?range=month">Month</a>
+        <a class="btn btn-outline-secondary" href="?range=year">Year</a>
+    </div>
+</div>
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="card rounded-4 shadow-sm p-4">
+            <h6>Daily Sales</h6>
+            <canvas id="salesChart" height="220"></canvas>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card rounded-4 shadow-sm p-4">
+            <h6>Top Products</h6>
+            <canvas id="topProductsChart" height="220"></canvas>
+        </div>
+    </div>
+</div>
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="card rounded-4 shadow-sm p-4">
+            <h6>Revenue by Category</h6>
+            <canvas id="categoryChart" height="220"></canvas>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card rounded-4 shadow-sm p-4">
+            <h6>User Growth</h6>
+            <canvas id="growthChart" height="220"></canvas>
+        </div>
+    </div>
+</div>
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card rounded-4 shadow-sm p-4">
+            <h6>Consultation volume</h6>
+            <p class="h3 mb-0">{{ total_consultations }}</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card rounded-4 shadow-sm p-4">
+            <h6>Completed consultations</h6>
+            <p class="h3 mb-0">{{ total_completed }}</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card rounded-4 shadow-sm p-4">
+            <h6>Platform commission earned</h6>
+            <p class="h3 mb-0">KES {{ total_platform_commission|floatformat:2 }}</p>
+            <p class="small text-muted mb-0">Products KES {{ product_commission|floatformat:2 }} · Consultations KES {{ consultation_commission|floatformat:2 }}</p>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+const salesLabels = {{ sales_labels|safe }};
+const salesData = {{ sales_data|safe }};
+const topProductLabels = {{ product_names|safe }};
+const topProductData = {{ product_counts|safe }};
+const categoryLabels = {{ category_labels|safe }};
+const categoryValues = {{ category_values|safe }};
+const growthLabels = {{ user_growth_labels|safe }};
+const growthData = {{ user_growth_data|safe }};
+
+const salesChart = new Chart(document.getElementById('salesChart'), {
+    type: 'line',
+    data: {
+        labels: salesLabels,
+        datasets: [{
+            label: 'Sales',
+            data: salesData,
+            borderColor: '#4f46e5',
+            backgroundColor: 'rgba(79,70,229,0.15)',
+            fill: true,
+            tension: 0.4,
+        }]
+    },
+    options: {responsive: true, plugins: {legend: {display: false}}}
+});
+
+const topProductsChart = new Chart(document.getElementById('topProductsChart'), {
+    type: 'bar',
+    data: {
+        labels: topProductLabels,
+        datasets: [{
+            label: 'Orders',
+            data: topProductData,
+            backgroundColor: '#0d9488'
+        }]
+    },
+    options: {responsive: true, plugins: {legend: {display: false}}}
+});
+
+const categoryChart = new Chart(document.getElementById('categoryChart'), {
+    type: 'doughnut',
+    data: {
+        labels: categoryLabels,
+        datasets: [{
+            data: categoryValues,
+            backgroundColor: ['#2563eb','#14b8a6','#f97316','#8b5cf6','#ec4899']
+        }]
+    },
+    options: {responsive: true, plugins: {legend: {position: 'bottom'}}}
+});
+
+const growthChart = new Chart(document.getElementById('growthChart'), {
+    type: 'line',
+    data: {
+        labels: growthLabels,
+        datasets: Object.keys(growthData).map((role, index) => ({
+            label: role.charAt(0).toUpperCase() + role.slice(1),
+            data: growthData[role],
+            borderColor: ['#22c55e','#3b82f6','#f97316'][index] || '#6b7280',
+            backgroundColor: 'transparent',
+            tension: 0.35,
+        }))
+    },
+    options: {responsive: true, plugins: {legend: {position: 'bottom'}}}
+});
+</script>
+{% endblock %}

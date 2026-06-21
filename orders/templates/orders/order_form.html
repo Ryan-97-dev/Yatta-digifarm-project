@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }} - YATTA DIGIFARM{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6 col-lg-5">
+        <div class="glass-card p-5">
+            <h3 class="brand-font mb-4">{{ title }}</h3>
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="id_buyer" class="form-label">Buyer</label>
+                    {{ form.buyer }}
+                </div>
+                <div class="mb-3">
+                    <label for="id_farmer" class="form-label">Farmer</label>
+                    {{ form.farmer }}
+                </div>
+                <div class="mb-3">
+                    <label for="id_total_amount" class="form-label">Total Amount</label>
+                    {{ form.total_amount }}
+                </div>
+                <div class="mb-3">
+                    <label for="id_status" class="form-label">Status</label>
+                    {{ form.status }}
+                </div>
+                <div class="d-flex justify-content-between align-items-center">
+                    <button type="submit" class="btn btn-success">Save Order</button>
+                    <a href="{% url 'manage_orders' %}" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

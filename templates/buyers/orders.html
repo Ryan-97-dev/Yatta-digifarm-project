@@ -1,0 +1,44 @@
+{% extends 'buyers/base_buyer.html' %}
+{% block title %}My Orders{% endblock %}
+{% block content %}
+<h4 class="fw-bold mb-3">My Orders</h4>
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-6"><input type="search" name="q" value="{{ query }}" class="form-control" placeholder="Search order # or farmer..."></div>
+    <div class="col-md-2"><button class="btn btn-brand w-100">Search</button></div>
+</form>
+<div class="d-flex flex-wrap gap-2 mb-4">
+    <a href="?status=all" class="btn btn-sm {% if status_filter == 'all' %}btn-brand{% else %}btn-outline-secondary{% endif %}">All</a>
+    <a href="?status=placed" class="btn btn-sm {% if status_filter == 'placed' %}btn-brand{% else %}btn-outline-secondary{% endif %}">Placed</a>
+    <a href="?status=payment_verified" class="btn btn-sm {% if status_filter == 'payment_verified' %}btn-brand{% else %}btn-outline-secondary{% endif %}">Paid</a>
+    <a href="?status=confirmed" class="btn btn-sm {% if status_filter == 'confirmed' %}btn-brand{% else %}btn-outline-secondary{% endif %}">Confirmed</a>
+    <a href="?status=preparing" class="btn btn-sm {% if status_filter == 'preparing' %}btn-brand{% else %}btn-outline-secondary{% endif %}">Preparing</a>
+    <a href="?status=dispatched" class="btn btn-sm {% if status_filter == 'dispatched' %}btn-brand{% else %}btn-outline-secondary{% endif %}">Dispatched</a>
+    <a href="?status=delivered" class="btn btn-sm {% if status_filter == 'delivered' %}btn-brand{% else %}btn-outline-secondary{% endif %}">Delivered</a>
+    <a href="?status=cancelled" class="btn btn-sm {% if status_filter == 'cancelled' %}btn-brand{% else %}btn-outline-secondary{% endif %}">Cancelled</a>
+</div>
+<div class="panel-card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0 align-middle">
+            <thead class="table-light"><tr><th>Order</th><th>Product</th><th>Farmer</th><th>Qty</th><th>Total</th><th>Date</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+            {% for order in orders %}
+            {% with item=order.items.first %}
+            <tr>
+                <td>{{ order.order_number }}</td>
+                <td>{% if item %}{{ item.product.name }}{% endif %}</td>
+                <td>{% if item %}{{ item.product.farmer.full_name }}{% endif %}</td>
+                <td>{% if item %}{{ item.quantity }}{% endif %}</td>
+                <td>KES {{ order.total_amount }}</td>
+                <td>{{ order.created_at|date:"M d, Y" }}</td>
+                <td>{% include 'buyers/includes/order_status_badge.html' with status=order.status %}</td>
+                <td><a href="{% url 'buyer_order_detail' order.pk %}" class="btn btn-sm btn-outline-success">View</a></td>
+            </tr>
+            {% endwith %}
+            {% empty %}
+            <tr><td colspan="8" class="text-center text-muted py-4">No orders found.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

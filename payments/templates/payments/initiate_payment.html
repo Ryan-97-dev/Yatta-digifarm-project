@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block title %}Pay for Order #{{ order.id }} - YATTA DIGIFARM{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6 col-lg-5">
+        <div class="glass-card p-5 text-center">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/1/15/M-PESA_LOGO-01.svg" alt="M-Pesa Logo" class="mb-4" style="height: 60px;">
+            <h3 class="brand-font mb-2">Lipa na M-Pesa</h3>
+            <p class="text-muted mb-4">Pay <strong>KES {{ order.total_amount }}</strong> for Order #{{ order.id }}</p>
+            
+            {% if payment_pending %}
+                <div class="alert alert-info text-start" id="payment-waiting-card">
+                    <h5 class="mb-2">Payment initiated</h5>
+                    <p class="mb-1">Please enter your M-Pesa PIN on your phone now.</p>
+                    <p class="mb-0">This page will detect payment completion automatically and update your orders.</p>
+                </div>
+                <div class="mb-4 text-start">
+                    <label class="form-label fw-bold">Payment details</label>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">Order: #{{ order.id }}</li>
+                        <li class="list-group-item">Amount: KES {{ order.total_amount }}</li>
+                        <li class="list-group-item">Phone: +254{{ phone_number|default:'' }}</li>
+                        <li class="list-group-item">Checkout Request ID: {{ checkout_request_id }}</li>
+                    </ul>
+                </div>
+                <div class="alert alert-warning" id="payment-status-text">Waiting for payment confirmation...</div>
+                <div class="mt-4 text-center">
+                    <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary rounded-pill">Back to Dashboard</a>
+                </div>
+            {% else %}
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-4 text-start">
+                        <label for="phone_number" class="form-label fw-bold">M-Pesa Phone Number</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light">+254</span>
+                            <input type="tel" class="form-control" id="phone_number" name="phone_number" placeholder="712345678" value="{{ phone_number|default:'' }}" required>
+                        </div>
+                        <div class="form-text">Enter the Safaricom number that will receive the STK push.</div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success btn-lg w-100 rounded-pill fw-bold">Pay KES {{ order.total_amount }}</button>
+                </form>
+                
+                <div class="mt-4">
+                    <a href="{% url 'dashboard' %}" class="text-decoration-none text-muted small">Pay Later (Save Order)</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% if payment_pending %}
+<script>
+(function() {
+    const statusUrl = "{% url 'payment_status' order.id %}";
+    const successUrl = "{% url 'buyer_payment_success' order.id %}";
+    const statusText = document.getElementById('payment-status-text');
+    let pollCount = 0;
+
+    async function checkPaymentStatus() {
+        try {
+            const response = await fetch(statusUrl, {
+                method: 'GET',
+                headers: {
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                credentials: 'same-origin'
+            });
+            if (!response.ok) {
+                console.error('Payment status request failed:', response.status);
+                return;
+            }
+
+            const data = await response.json();
+            if (!data || !data.status) {
+                console.error('Invalid payment status response:', data);
+                return;
+            }
+
+            if (data.status === 'successful') {
+                clearInterval(pollTimer);
+                window.location.href = successUrl;
+            } else if (data.status === 'failed') {
+                clearInterval(pollTimer);
+                alert('Payment failed: ' + (data.result_desc || 'Please try again.'));
+                if (statusText) {
+                    statusText.textContent = 'Payment failed. Please try again or contact support.';
+                    statusText.classList.remove('alert-warning');
+                    statusText.classList.add('alert-danger');
+                }
+            } else {
+                if (statusText) {
+                    statusText.textContent = 'Waiting for payment confirmation... (' + (++pollCount) + ')';
+                }
+            }
+        } catch (error) {
+            console.error('Error checking payment status:', error);
+        }
+    }
+
+    const pollTimer = setInterval(checkPaymentStatus, 5000);
+    checkPaymentStatus();
+})();
+</script>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends 'buyers/base_buyer.html' %}
+{% block title %}My Cart{% endblock %}
+{% block content %}
+<h4 class="fw-bold mb-4">My Cart <span class="text-muted fs-6">({{ item_count }} items)</span></h4>
+{% if cart_items %}
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="panel-card">
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead class="table-light"><tr><th></th><th>Product</th><th>Farmer</th><th>Price</th><th>Qty</th><th>Subtotal</th><th></th></tr></thead>
+                    <tbody>
+                    {% for item in cart_items %}
+                    <tr>
+                        <td>{% if item.product.product_image %}<img src="{{ item.product.product_image.url }}" width="48" height="48" class="rounded object-fit-cover" style="object-fit:cover;">{% endif %}</td>
+                        <td class="fw-semibold">{{ item.product.name }}</td>
+                        <td class="small">{{ item.product.farmer.full_name }}</td>
+                        <td>KES {{ item.product.price }}</td>
+                        <td>
+                            <form method="post" class="d-flex gap-1">{% csrf_token %}
+                                <input type="hidden" name="action" value="update">
+                                <input type="hidden" name="product_id" value="{{ item.product.pk }}">
+                                <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="{{ item.product.quantity_available }}" class="form-control form-control-sm" style="width:70px;">
+                                <button class="btn btn-sm btn-outline-secondary">OK</button>
+                            </form>
+                        </td>
+                        <td class="fw-bold">KES {{ item.subtotal }}</td>
+                        <td>
+                            <form method="post">{% csrf_token %}
+                                <input type="hidden" name="action" value="remove">
+                                <input type="hidden" name="product_id" value="{{ item.product.pk }}">
+                                <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="panel-card p-4">
+            <h6 class="fw-bold mb-3">Order Summary</h6>
+            <p class="d-flex justify-content-between"><span>Items</span><span>{{ item_count }}</span></p>
+            <p class="d-flex justify-content-between fs-5 fw-bold text-success"><span>Total</span><span>KES {{ total }}</span></p>
+            <form method="post" class="d-grid gap-2 mt-3">{% csrf_token %}
+                <input type="hidden" name="action" value="clear">
+                <button type="submit" class="btn btn-outline-danger">Clear Cart</button>
+            </form>
+            <a href="{% url 'buyer_checkout' %}" class="btn btn-brand btn-lg mt-2">Proceed to Checkout</a>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="panel-card p-5 text-center text-muted">
+    <div class="mb-3 fs-5 fw-semibold text-dark">Your cart is empty.</div>
+    <p class="mb-4">Start filling it with fresh farm products from the marketplace.</p>
+    <a href="{% url 'buyer_browse_products' %}" class="btn btn-brand btn-lg px-4 rounded-pill shadow-sm">
+        <i class="bi bi-basket me-2"></i>Browse products
+    </a>
+</div>
+{% endif %}
+{% endblock %}

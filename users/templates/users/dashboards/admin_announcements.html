@@ -1,0 +1,38 @@
+{% extends 'users/admin_base.html' %}
+{% load humanize %}
+{% block title %}Announcements - YATTA DIGIFARM Admin{% endblock %}
+{% block admin_content %}
+<div class="mb-4">
+    <h1 class="h3 mb-1">Announcements</h1>
+    <p class="text-muted">Broadcast platform messages to all active users.</p>
+</div>
+<div class="card rounded-4 shadow-sm mb-4">
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label class="form-label">Announcement</label>
+                <textarea name="announcement" class="form-control" rows="4" placeholder="Write an announcement for all users" required></textarea>
+            </div>
+            <button class="btn btn-primary">Send announcement</button>
+        </form>
+    </div>
+</div>
+<div class="card rounded-4 shadow-sm">
+    <div class="card-body">
+        <h5 class="card-title mb-4">Recent announcements</h5>
+        <ul class="list-group list-group-flush">
+            {% for announcement in announcements %}
+            <li class="list-group-item">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div><strong>{{ announcement.message|truncatechars:120 }}</strong><br><small class="text-muted">{{ announcement.created_at|naturaltime }}</small></div>
+                    <span class="badge bg-secondary">Sent</span>
+                </div>
+            </li>
+            {% empty %}
+            <li class="list-group-item text-muted">No announcements yet.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

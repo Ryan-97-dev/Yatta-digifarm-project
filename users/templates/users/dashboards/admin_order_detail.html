@@ -1,0 +1,65 @@
+{% extends 'users/admin_base.html' %}
+{% block title %}Order Detail - YATTA DIGIFARM Admin{% endblock %}
+{% block admin_content %}
+<div class="mb-4">
+    <a href="{% url 'admin_orders' %}" class="btn btn-link">&larr; Back to Orders</a>
+    <h1 class="h3 mb-1">Order {{ order.order_number }}</h1>
+    <p class="text-muted">Placed by {{ order.buyer.get_full_name|default:order.buyer.username }}</p>
+</div>
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card rounded-4 shadow-sm">
+            <div class="card-body">
+                <h5>Order Items</h5>
+                <ul class="list-group list-group-flush mb-3">
+                    {% for item in order.items.all %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong>{{ item.product.name }}</strong><br>
+                            <small class="text-muted">{{ item.quantity }} x KES {{ item.unit_price }}</small>
+                        </div>
+                        <span>KES {{ item.subtotal }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+                <dl class="row">
+                    <dt class="col-sm-4">Total Amount</dt><dd class="col-sm-8">KES {{ order.total_amount }}</dd>
+                    <dt class="col-sm-4">Delivery location</dt><dd class="col-sm-8">{{ order.delivery_location|default:'—' }}</dd>
+                    <dt class="col-sm-4">Status</dt><dd class="col-sm-8">{{ order.get_status_display }}</dd>
+                    <dt class="col-sm-4">Placed</dt><dd class="col-sm-8">{{ order.created_at|date:'M d, Y H:i' }}</dd>
+                    {% if order.confirmed_at %}<dt class="col-sm-4">Confirmed</dt><dd class="col-sm-8">{{ order.confirmed_at|date:'M d, Y H:i' }}</dd>{% endif %}
+                    {% if order.ready_at %}<dt class="col-sm-4">Ready</dt><dd class="col-sm-8">{{ order.ready_at|date:'M d, Y H:i' }}</dd>{% endif %}
+                    {% if order.delivered_at %}<dt class="col-sm-4">Delivered</dt><dd class="col-sm-8">{{ order.delivered_at|date:'M d, Y H:i' }}</dd>{% endif %}
+                    {% if order.disputed_at %}<dt class="col-sm-4">Disputed</dt><dd class="col-sm-8">{{ order.disputed_at|date:'M d, Y H:i' }}</dd>{% endif %}
+                    {% if order.resolved_at %}<dt class="col-sm-4">Resolved</dt><dd class="col-sm-8">{{ order.resolved_at|date:'M d, Y H:i' }}</dd>{% endif %}
+                </dl>
+                {% if order.status == 'disputed' %}
+                <div class="alert alert-warning">This order is currently disputed.</div>
+                <p><strong>Dispute notes</strong><br>{{ order.dispute_notes|default:'No dispute notes provided.' }}</p>
+                <form action="{% url 'resolve_order_dispute' order.pk %}" method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Resolution notes</label>
+                        <textarea class="form-control" name="resolution_notes" rows="3"></textarea>
+                    </div>
+                    <button class="btn btn-success">Resolve Dispute</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card rounded-4 shadow-sm p-4">
+            <h5>Order Summary</h5>
+            <p><strong>Buyer</strong><br>{{ order.buyer.get_full_name|default:order.buyer.username }}</p>
+            <p><strong>Order status</strong><br>{{ order.get_status_display }}</p>
+            <p><strong>Notes</strong><br>{{ order.special_instructions|default:'None' }}</p>
+            {% if order.status != 'disputed' %}
+            <form action="{% url 'mark_order_disputed' order.pk %}" method="post">{% csrf_token %}
+                <button class="btn btn-outline-danger w-100">Mark as Disputed</button>
+            </form>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

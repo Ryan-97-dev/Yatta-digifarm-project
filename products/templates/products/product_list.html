@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load django_bootstrap5 %}
+
+{% block title %}Marketplace - YATTA DIGIFARM{% endblock %}
+
+{% block content %}
+<div class="row mb-4 align-items-center">
+    <div class="col-md-6">
+        <h2 class="brand-font">Fresh Farm Produce</h2>
+        <p class="text-muted">Directly from the farm to your table.</p>
+    </div>
+    <div class="col-md-6 text-md-end">
+        <form class="d-flex justify-content-md-end gap-2" method="get">
+            <select name="category" class="form-select w-auto">
+                <option value="">All Categories</option>
+                {% for code, name in categories %}
+                    <option value="{{ code }}" {% if category == code %}selected{% endif %}>{{ name }}</option>
+                {% endfor %}
+            </select>
+            <input type="text" name="q" class="form-control w-auto" placeholder="Search..." value="{{ query }}">
+            <button type="submit" class="btn btn-brand">Search</button>
+        </form>
+    </div>
+</div>
+
+<div class="row g-4">
+    {% for product in products %}
+    <div class="col-md-4 col-lg-3">
+        <div class="glass-card h-100 d-flex flex-column">
+            {% if product.product_image %}
+                <img src="{{ product.product_image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 200px; object-fit: cover; border-top-left-radius: 16px; border-top-right-radius: 16px;">
+            {% else %}
+                <div class="bg-light d-flex justify-content-center align-items-center" style="height: 200px; border-top-left-radius: 16px; border-top-right-radius: 16px;">
+                    <i class="bi bi-image text-muted fs-1"></i>
+                </div>
+            {% endif %}
+            <div class="p-4 d-flex flex-column flex-grow-1">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h5 class="brand-font mb-0">{{ product.name }}</h5>
+                    <span class="badge bg-success-subtle text-success">For Sale</span>
+                </div>
+                <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge bg-light text-dark border">{{ product.get_category_display }}</span>
+                    {% if product.approval_status == 'pending' %}
+                    <span class="badge bg-warning-subtle text-warning border border-warning-subtle">Pending review</span>
+                    {% else %}
+                    <span class="badge bg-success-subtle text-success border border-success-subtle">Live listing</span>
+                    {% endif %}
+                </div>
+                <p class="text-muted small mb-3">By {{ product.farmer.username }}</p>
+                <div class="mt-auto">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4 class="brand-font text-success mb-0">KES {{ product.price }}</h4>
+                        <span class="text-muted small">/ {{ product.unit }}</span>
+                    </div>
+                    <a href="{% url 'product_detail' product.pk %}" class="btn btn-outline-success w-100 mt-3">View Details</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center py-5">
+        <i class="bi bi-basket text-muted" style="font-size: 3rem;"></i>
+        <h4 class="text-muted mt-3">No products are listed for sale yet.</h4>
+        <p class="text-muted mb-0">When farmers publish their listings, they will appear here in the marketplace.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

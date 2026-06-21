@@ -1,0 +1,86 @@
+{% extends 'buyers/base_buyer.html' %}
+{% block title %}Overview{% endblock %}
+{% block content %}
+<h4 class="fw-bold mb-4">Welcome back, {{ user.first_name|default:user.username }}</h4>
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3"><div class="stat-card"><div class="text-muted small">Total Orders</div><div class="stat-value">{{ total_orders }}</div></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="stat-card"><div class="text-muted small">Pending</div><div class="stat-value text-warning">{{ pending_orders }}</div></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="stat-card"><div class="text-muted small">Ready for delivery</div><div class="stat-value text-primary">{{ ready_orders }}</div></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="stat-card"><div class="text-muted small">Delivered</div><div class="stat-value text-success">{{ delivered_orders }}</div></div></div>
+</div>
+<div class="row g-3 mb-4">
+    <div class="col-12"><div class="stat-card"><div class="text-muted small">Total Spent</div><div class="stat-value">KES {{ total_spent|floatformat:0 }}</div></div></div>
+</div>
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="panel-card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>Notifications</span>
+                <form method="post" action="{% url 'buyer_notifications_mark_read' %}" class="d-inline">{% csrf_token %}
+                    <input type="hidden" name="next" value="{% url 'buyer_overview' %}">
+                    <button type="submit" class="btn btn-sm btn-outline-secondary">Mark all read</button>
+                </form>
+            </div>
+            <ul class="list-group list-group-flush">
+                {% for n in notifications %}
+                <li class="list-group-item {% if not n.is_read %}bg-light{% endif %}">
+                    <div class="small">{{ n.message }}</div>
+                    <div class="text-muted" style="font-size:0.75rem;">{{ n.created_at|timesince }} ago</div>
+                </li>
+                {% empty %}
+                <li class="list-group-item text-muted">No notifications yet.</li>
+                {% endfor %}
+            </ul>
+            <div class="card-footer bg-white border-0 text-end"><a href="{% url 'buyer_notifications' %}" class="btn btn-sm btn-outline-secondary">View all notifications</a></div>
+        </div>
+    </div>
+    <div class="col-lg-7">
+        <div class="panel-card">
+            <div class="card-header">Recent Orders</div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead class="table-light"><tr><th>Order</th><th>Product</th><th>Farmer</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+                    <tbody>
+                    {% for order in recent_orders %}
+                    {% with item=order.items.first %}
+                    <tr>
+                        <td>{{ order.order_number }}</td>
+                        <td>{% if item %}{{ item.product.name|truncatechars:24 }}{% else %}N/A{% endif %}</td>
+                        <td>{% if item %}{{ item.product.farmer.full_name }}{% endif %}</td>
+                        <td>KES {{ order.total_amount }}</td>
+                        <td>{% include 'buyers/includes/order_status_badge.html' with status=order.status %}</td>
+                        <td><a href="{% url 'buyer_order_detail' order.pk %}" class="btn btn-sm btn-outline-success">View</a></td>
+                    </tr>
+                    {% endwith %}
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-muted text-center py-4">
+                            <div class="fw-semibold text-dark mb-2">No orders yet.</div>
+                            <a href="{% url 'buyer_browse_products' %}" class="btn btn-brand btn-sm px-3 rounded-pill shadow-sm">
+                                <i class="bi bi-basket me-2"></i>Browse products
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<h5 class="fw-bold mt-4 mb-3">Recommended Products</h5>
+<div class="row g-3">
+    {% for p in recommended_products %}
+    <div class="col-md-6 col-xl-4">
+        <div class="product-card-buyer">
+            {% if p.product_image %}<img src="{{ p.product_image.url }}" alt="{{ p.name }}">{% else %}<div class="bg-light d-flex align-items-center justify-content-center" style="height:180px;"><i class="bi bi-basket3 fs-1 text-muted"></i></div>{% endif %}
+            <div class="p-3">
+                <h6 class="fw-bold mb-1">{{ p.name }}</h6>
+                <p class="text-success fw-bold mb-2">KES {{ p.price }} / {{ p.unit }}</p>
+                <a href="{% url 'buyer_product_detail' p.pk %}" class="btn btn-sm btn-brand w-100">View Details</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
